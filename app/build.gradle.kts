@@ -22,9 +22,22 @@ android {
         ndk { abiFilters += listOf("arm64-v8a") }
     }
 
+    signingConfigs {
+        create("release") {
+            val ks = System.getenv("IGREEN_KEYSTORE_FILE")
+            if (ks != null) {
+                storeFile = file(ks)
+                storePassword = System.getenv("IGREEN_KEYSTORE_PASS")
+                keyAlias = System.getenv("IGREEN_KEY_ALIAS")
+                keyPassword = System.getenv("IGREEN_KEY_PASS")
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
+            if (System.getenv("IGREEN_KEYSTORE_FILE") != null) signingConfig = signingConfigs.getByName("release")
         }
     }
     compileOptions {

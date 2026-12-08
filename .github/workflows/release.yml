@@ -1,0 +1,43 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.14.3
+      - name: Check signing secrets
+        env:
+          KS: ${{ secrets.IGREEN_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$KS" ]; then echo "Signing secrets are missing. See README."; exit 1; fi
+      - name: Tests
+        run: gradle :core:test :app:testDebugUnitTest --no-daemon
+      - name: Build signed APK
+        env:
+          IGREEN_KEYSTORE_B64: ${{ secrets.IGREEN_KEYSTORE_B64 }}
+          IGREEN_KEYSTORE_PASS: ${{ secrets.IGREEN_KEYSTORE_PASS }}
+          IGREEN_KEY_ALIAS: ${{ secrets.IGREEN_KEY_ALIAS }}
+          IGREEN_KEY_PASS: ${{ secrets.IGREEN_KEY_PASS }}
+        run: |
+          echo "$IGREEN_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/igreen.jks"
+          export IGREEN_KEYSTORE_FILE="$RUNNER_TEMP/igreen.jks"
+          gradle :app:assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk "igreen-${GITHUB_REF_NAME}.apk"
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" "igreen-${GITHUB_REF_NAME}.apk" --title "Igreen $GITHUB_REF_NAME" --notes "ملف التسطيب لأندرويد."
