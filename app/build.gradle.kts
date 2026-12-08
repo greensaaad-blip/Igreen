@@ -104,7 +104,5 @@ dependencies {
     ksp(libs.room.compiler)
 
     testImplementation(libs.junit4)
-    testImplementation(libs.robolectric)
-    testImplementation(libs.androidx.test.core)
     testImplementation(libs.coroutines.test)
 }

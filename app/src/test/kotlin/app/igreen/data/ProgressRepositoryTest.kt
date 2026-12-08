@@ -1,32 +1,15 @@
 package app.igreen.data
 
-import android.content.Context
-import androidx.room.Room
-import androidx.test.core.app.ApplicationProvider
 import app.igreen.core.match.Verdict
 import app.igreen.core.review.Card
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
-import org.junit.Before
 import org.junit.Test
-import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
-import org.robolectric.annotation.Config
 
-@RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34])
 class ProgressRepositoryTest {
-    private lateinit var db: IgreenDb
-
-    @Before fun open() {
-        db = Room.inMemoryDatabaseBuilder(ApplicationProvider.getApplicationContext<Context>(), IgreenDb::class.java)
-            .allowMainThreadQueries().build()
-    }
-
-    @After fun close() = db.close()
+    private val db = FakeProgressDao()
 
     @Test fun done_items_survive_a_new_repository() = runTest {
         ProgressRepository(db).markItemDone("basics", "p01")

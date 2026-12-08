@@ -8,8 +8,8 @@ import app.igreen.core.review.Card
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
-class ProgressRepository(db: IgreenDb) {
-    private val dao = db.progress()
+class ProgressRepository(private val dao: ProgressDao) {
+    constructor(db: IgreenDb) : this(db.progress())
 
     suspend fun savePlacement(r: PlacementResult) = dao.putPlacement(PlacementRow(tier = r.tier.name, skipBasics = r.skipBasics))
     fun placement(): Flow<PlacementResult?> =
