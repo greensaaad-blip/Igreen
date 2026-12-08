@@ -1,0 +1,287 @@
+[
+ {
+  "id": "b1",
+  "kind": "speak",
+  "turn": {
+   "supplier": "Hi, I'm Mark. What's your name?",
+   "cueAr": "قل له اسمك",
+   "accepted": [
+    "My name is Saad.",
+    "I'm Saad."
+   ],
+   "keywords": [
+    [
+     "saad"
+    ]
+   ],
+   "hints": [
+    "My name is ...",
+    "My name ...",
+    "name"
+   ]
+  }
+ },
+ {
+  "id": "b2",
+  "kind": "listen",
+  "turn": {
+   "supplier": "Where are you from?",
+   "cueAr": "أجب: من مصر",
+   "accepted": [
+    "I'm from Egypt.",
+    "From Egypt."
+   ],
+   "keywords": [
+    [
+     "egypt"
+    ]
+   ],
+   "hints": [
+    "I'm from ...",
+    "From ...",
+    "Egypt"
+   ]
+  }
+ },
+ {
+  "id": "b3",
+  "kind": "meaning",
+  "turn": {
+   "supplier": "The price is two thousand dollars per ton.",
+   "cueAr": "كرر السعر بالأرقام",
+   "accepted": [
+    "Two thousand dollars per ton.",
+    "2000 dollars a ton."
+   ],
+   "keywords": [
+    [
+     "2000"
+    ],
+    [
+     "dollars",
+     "dollar"
+    ]
+   ],
+   "hints": [
+    "... thousand dollars per ton.",
+    "Two thousand ...",
+    "2000"
+   ]
+  }
+ },
+ {
+  "id": "b4",
+  "kind": "speak",
+  "turn": {
+   "supplier": "Could you send me your WhatsApp number?",
+   "cueAr": "قل له إنك سترسله الآن",
+   "accepted": [
+    "Sure, I'll send it now.",
+    "Of course, I will send it now."
+   ],
+   "keywords": [
+    [
+     "send"
+    ],
+    [
+     "now"
+    ]
+   ],
+   "hints": [
+    "Sure, I'll ... it now.",
+    "I'll send ...",
+    "now"
+   ]
+  }
+ },
+ {
+  "id": "l2a",
+  "kind": "speak",
+  "turn": {
+   "supplier": "This is our fungicide.",
+   "cueAr": "اسأله عن المادة الفعالة",
+   "accepted": [
+    "What's the active ingredient?",
+    "What is the active ingredient?"
+   ],
+   "keywords": [
+    [
+     "active ingredient"
+    ]
+   ],
+   "hints": [
+    "What's the active ...?",
+    "What's the ...",
+    "active"
+   ]
+  }
+ },
+ {
+  "id": "l2b",
+  "kind": "listen",
+  "turn": {
+   "supplier": "It's a seventy percent WG.",
+   "cueAr": "ما نوع التركيبة؟ قلها بالإنجليزي",
+   "accepted": [
+    "It's a WG.",
+    "WG."
+   ],
+   "keywords": [
+    [
+     "wg"
+    ]
+   ],
+   "hints": [
+    "It's a ...",
+    "It's ...",
+    "WG"
+   ]
+  }
+ },
+ {
+  "id": "l3a",
+  "kind": "speak",
+  "turn": {
+   "supplier": "We can send a sample next week.",
+   "cueAr": "اطلب منه شهادة التحليل أيضاً",
+   "accepted": [
+    "Please send the certificate of analysis too.",
+    "Can you also send the COA?"
+   ],
+   "keywords": [
+    [
+     "certificate of analysis",
+     "coa"
+    ]
+   ],
+   "hints": [
+    "Please send the certificate of ... too.",
+    "Please send the ...",
+    "analysis"
+   ]
+  }
+ },
+ {
+  "id": "l3b",
+  "kind": "speak",
+  "turn": {
+   "supplier": "The product is registered in Turkey and Pakistan.",
+   "cueAr": "اسأله: هل هو مسجل في مصر؟",
+   "accepted": [
+    "Is it registered in Egypt?",
+    "Is the product registered in Egypt?"
+   ],
+   "keywords": [
+    [
+     "registered"
+    ],
+    [
+     "egypt"
+    ]
+   ],
+   "hints": [
+    "Is it ... in Egypt?",
+    "Is it registered ...",
+    "registered"
+   ]
+  }
+ },
+ {
+  "id": "l4a",
+  "kind": "speak",
+  "turn": {
+   "supplier": "Our price is four dollars per kilo.",
+   "cueAr": "اطلب سعراً أفضل",
+   "accepted": [
+    "Can you give me a better price?",
+    "Is that your best price?"
+   ],
+   "keywords": [
+    [
+     "better price",
+     "best price"
+    ]
+   ],
+   "hints": [
+    "Can you give me a ... price?",
+    "Can you give me ...",
+    "better"
+   ]
+  }
+ },
+ {
+  "id": "l4b",
+  "kind": "listen",
+  "turn": {
+   "supplier": "The minimum order is one full container.",
+   "cueAr": "اسأله: ما الحد الأدنى للطلبية؟ (أعد صياغة ما قاله)",
+   "accepted": [
+    "The minimum order is one container?",
+    "So the minimum is one container?"
+   ],
+   "keywords": [
+    [
+     "minimum"
+    ],
+    [
+     "container"
+    ]
+   ],
+   "hints": [
+    "The minimum order is one ...?",
+    "The minimum ...",
+    "container"
+   ]
+  }
+ },
+ {
+  "id": "l5a",
+  "kind": "speak",
+  "turn": {
+   "supplier": "We can't go lower than three eighty.",
+   "cueAr": "اقترح ثلاثمئة وستين دولاراً مقابل طلبية أكبر",
+   "accepted": [
+    "How about three hundred and sixty if we order more?",
+    "360 for a bigger order?"
+   ],
+   "keywords": [
+    [
+     "360"
+    ],
+    [
+     "more",
+     "bigger"
+    ]
+   ],
+   "hints": [
+    "How about ... if we order more?",
+    "How about three hundred ...",
+    "sixty"
+   ]
+  }
+ },
+ {
+  "id": "l5b",
+  "kind": "speak",
+  "turn": {
+   "supplier": "OK, three seventy is our final offer.",
+   "cueAr": "قل له إنك موافق",
+   "accepted": [
+    "OK, we agree.",
+    "Deal, we accept."
+   ],
+   "keywords": [
+    [
+     "agree",
+     "accept",
+     "deal"
+    ]
+   ],
+   "hints": [
+    "OK, we ...",
+    "OK ...",
+    "agree"
+   ]
+  }
+ }
+]

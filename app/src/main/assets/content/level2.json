@@ -1,0 +1,837 @@
+{
+ "number": 2,
+ "id": "product",
+ "titleAr": "الاستفسار عن المنتج",
+ "terms": [
+  {
+   "id": "ai",
+   "en": "active ingredient",
+   "ar": "المادة الفعالة",
+   "example": "What's the active ingredient?",
+   "exampleAr": "ما المادة الفعالة؟"
+  },
+  {
+   "id": "conc",
+   "en": "concentration",
+   "ar": "التركيز",
+   "example": "What's the concentration of this product?",
+   "exampleAr": "ما تركيز هذا المنتج؟"
+  },
+  {
+   "id": "form",
+   "en": "formulation",
+   "ar": "التركيبة (نوع المستحضر)",
+   "example": "What formulations do you have?",
+   "exampleAr": "ما أنواع المستحضرات المتوفرة لديكم؟"
+  },
+  {
+   "id": "ec",
+   "en": "EC (emulsifiable concentrate)",
+   "ar": "مركز قابل للاستحلاب",
+   "example": "We need the EC formulation.",
+   "exampleAr": "نحتاج مستحضر EC."
+  },
+  {
+   "id": "wp",
+   "en": "WP (wettable powder)",
+   "ar": "مسحوق قابل للبلل",
+   "example": "Do you have it as a WP?",
+   "exampleAr": "هل يتوفر على شكل WP؟"
+  },
+  {
+   "id": "sc",
+   "en": "SC (suspension concentrate)",
+   "ar": "معلق مركز",
+   "example": "The SC is easier for farmers.",
+   "exampleAr": "مستحضر SC أسهل على المزارعين."
+  },
+  {
+   "id": "wg",
+   "en": "WG (water dispersible granules)",
+   "ar": "حبيبات قابلة للانتشار في الماء",
+   "example": "WG has less dust.",
+   "exampleAr": "مستحضر WG غباره أقل."
+  },
+  {
+   "id": "sl",
+   "en": "SL (soluble liquid)",
+   "ar": "سائل قابل للذوبان",
+   "example": "Glyphosate is usually SL.",
+   "exampleAr": "الجليفوسات غالباً يكون SL."
+  },
+  {
+   "id": "tech",
+   "en": "technical grade",
+   "ar": "المادة الخام (تكنيكال)",
+   "example": "Do you sell technical grade too?",
+   "exampleAr": "هل تبيعون المادة الخام أيضاً؟"
+  },
+  {
+   "id": "purity",
+   "en": "purity",
+   "ar": "درجة النقاوة",
+   "example": "What's the purity of the technical?",
+   "exampleAr": "ما درجة نقاوة المادة الخام؟"
+  },
+  {
+   "id": "insect",
+   "en": "insecticide",
+   "ar": "مبيد حشري",
+   "example": "We need an insecticide for whitefly.",
+   "exampleAr": "نحتاج مبيداً حشرياً للذبابة البيضاء."
+  },
+  {
+   "id": "fung",
+   "en": "fungicide",
+   "ar": "مبيد فطري",
+   "example": "This fungicide is for downy mildew.",
+   "exampleAr": "هذا المبيد الفطري للبياض الزغبي."
+  },
+  {
+   "id": "herb",
+   "en": "herbicide",
+   "ar": "مبيد حشائش",
+   "example": "Which herbicide do you recommend?",
+   "exampleAr": "أي مبيد حشائش تنصح به؟"
+  },
+  {
+   "id": "pest",
+   "en": "pest",
+   "ar": "آفة",
+   "example": "What pests does it control?",
+   "exampleAr": "ما الآفات التي يكافحها؟"
+  },
+  {
+   "id": "disease",
+   "en": "disease",
+   "ar": "مرض",
+   "example": "It works on many leaf diseases.",
+   "exampleAr": "يعمل على أمراض أوراق كثيرة."
+  },
+  {
+   "id": "crop",
+   "en": "crop",
+   "ar": "محصول",
+   "example": "Which crops is it registered on?",
+   "exampleAr": "على أي محاصيل هو مسجل؟"
+  },
+  {
+   "id": "dose",
+   "en": "dose rate",
+   "ar": "معدل الاستخدام",
+   "example": "What's the dose rate per feddan?",
+   "exampleAr": "ما معدل الاستخدام للفدان؟"
+  },
+  {
+   "id": "pack",
+   "en": "pack size",
+   "ar": "حجم العبوة",
+   "example": "What pack sizes do you have?",
+   "exampleAr": "ما أحجام العبوات المتوفرة لديكم؟"
+  },
+  {
+   "id": "label",
+   "en": "label",
+   "ar": "الملصق",
+   "example": "Can you print the label in Arabic?",
+   "exampleAr": "هل يمكنكم طباعة الملصق بالعربي؟"
+  },
+  {
+   "id": "shelf",
+   "en": "shelf life",
+   "ar": "مدة الصلاحية",
+   "example": "The shelf life is two years.",
+   "exampleAr": "مدة الصلاحية سنتان."
+  },
+  {
+   "id": "phi",
+   "en": "pre-harvest interval",
+   "ar": "فترة الأمان قبل الحصاد",
+   "example": "What's the pre-harvest interval on tomatoes?",
+   "exampleAr": "ما فترة الأمان قبل حصاد الطماطم؟"
+  },
+  {
+   "id": "mode",
+   "en": "mode of action",
+   "ar": "طريقة التأثير",
+   "example": "Is it systemic or contact?",
+   "exampleAr": "هل هو جهازي أم بالملامسة؟"
+  },
+  {
+   "id": "systemic",
+   "en": "systemic",
+   "ar": "جهازي",
+   "example": "This is a systemic fungicide.",
+   "exampleAr": "هذا مبيد فطري جهازي."
+  },
+  {
+   "id": "contact",
+   "en": "contact",
+   "ar": "بالملامسة",
+   "example": "It's a contact insecticide.",
+   "exampleAr": "هذا مبيد حشري بالملامسة."
+  }
+ ],
+ "phrases": [
+  {
+   "id": "p01",
+   "en": "What's the active ingredient?",
+   "ar": "ما المادة الفعالة؟",
+   "situation": "ingredient"
+  },
+  {
+   "id": "p02",
+   "en": "What's the concentration?",
+   "ar": "ما التركيز؟",
+   "situation": "ingredient"
+  },
+  {
+   "id": "p03",
+   "en": "Is it twenty five percent EC?",
+   "ar": "هل هو 25% EC؟",
+   "situation": "ingredient"
+  },
+  {
+   "id": "p04",
+   "en": "Do you have it as a WG?",
+   "ar": "هل يتوفر على شكل WG؟",
+   "situation": "formulation"
+  },
+  {
+   "id": "p05",
+   "en": "Which formulations do you make?",
+   "ar": "ما المستحضرات التي تصنعونها؟",
+   "situation": "formulation"
+  },
+  {
+   "id": "p06",
+   "en": "Do you sell the technical too?",
+   "ar": "هل تبيعون المادة الخام أيضاً؟",
+   "situation": "formulation"
+  },
+  {
+   "id": "p07",
+   "en": "What's the purity of the technical?",
+   "ar": "ما نقاوة المادة الخام؟",
+   "situation": "ingredient"
+  },
+  {
+   "id": "p08",
+   "en": "Is it a mixture of two active ingredients?",
+   "ar": "هل هو خليط من مادتين فعالتين؟",
+   "situation": "ingredient"
+  },
+  {
+   "id": "p09",
+   "en": "Which crops is it used on?",
+   "ar": "على أي محاصيل يُستخدم؟",
+   "situation": "usage"
+  },
+  {
+   "id": "p10",
+   "en": "What pests does it control?",
+   "ar": "ما الآفات التي يكافحها؟",
+   "situation": "usage"
+  },
+  {
+   "id": "p11",
+   "en": "Does it work on whitefly?",
+   "ar": "هل يعمل على الذبابة البيضاء؟",
+   "situation": "usage"
+  },
+  {
+   "id": "p12",
+   "en": "Is it systemic or contact?",
+   "ar": "هل هو جهازي أم بالملامسة؟",
+   "situation": "usage"
+  },
+  {
+   "id": "p13",
+   "en": "What's the dose rate per hectare?",
+   "ar": "ما معدل الاستخدام للهكتار؟",
+   "situation": "usage"
+  },
+  {
+   "id": "p14",
+   "en": "One feddan is about zero point four two hectares.",
+   "ar": "الفدان حوالي 0.42 هكتار.",
+   "situation": "usage"
+  },
+  {
+   "id": "p15",
+   "en": "What's the pre-harvest interval?",
+   "ar": "ما فترة الأمان قبل الحصاد؟",
+   "situation": "usage"
+  },
+  {
+   "id": "p16",
+   "en": "Can farmers mix it with other products?",
+   "ar": "هل يمكن للمزارعين خلطه بمنتجات أخرى؟",
+   "situation": "usage"
+  },
+  {
+   "id": "p17",
+   "en": "What pack sizes do you have?",
+   "ar": "ما أحجام العبوات لديكم؟",
+   "situation": "packing"
+  },
+  {
+   "id": "p18",
+   "en": "We need one liter bottles.",
+   "ar": "نحتاج عبوات لتر.",
+   "situation": "packing"
+  },
+  {
+   "id": "p19",
+   "en": "Can you pack it in small sachets?",
+   "ar": "هل يمكنكم تعبئته في أكياس صغيرة؟",
+   "situation": "packing"
+  },
+  {
+   "id": "p20",
+   "en": "Can you print our label in Arabic?",
+   "ar": "هل يمكنكم طباعة ملصقنا بالعربي؟",
+   "situation": "packing"
+  },
+  {
+   "id": "p21",
+   "en": "Can we use our own brand name?",
+   "ar": "هل يمكننا استخدام اسمنا التجاري؟",
+   "situation": "packing"
+  },
+  {
+   "id": "p22",
+   "en": "What's the shelf life?",
+   "ar": "ما مدة الصلاحية؟",
+   "situation": "quality"
+  },
+  {
+   "id": "p23",
+   "en": "How should it be stored?",
+   "ar": "كيف يجب تخزينه؟",
+   "situation": "quality"
+  },
+  {
+   "id": "p24",
+   "en": "Is this product registered in Egypt?",
+   "ar": "هل هذا المنتج مسجل في مصر؟",
+   "situation": "quality"
+  },
+  {
+   "id": "p25",
+   "en": "Which countries do you export it to?",
+   "ar": "إلى أي دول تصدرونه؟",
+   "situation": "quality"
+  },
+  {
+   "id": "p26",
+   "en": "Can you send me the technical data sheet?",
+   "ar": "هل يمكنك إرسال النشرة الفنية لي؟",
+   "situation": "documents"
+  },
+  {
+   "id": "p27",
+   "en": "Do you have field trial results?",
+   "ar": "هل لديكم نتائج تجارب حقلية؟",
+   "situation": "documents"
+  },
+  {
+   "id": "p28",
+   "en": "How is it different from the original brand?",
+   "ar": "ما الفرق بينه وبين المنتج الأصلي؟",
+   "situation": "quality"
+  },
+  {
+   "id": "p29",
+   "en": "Our farmers are asking for something stronger.",
+   "ar": "مزارعونا يطلبون شيئاً أقوى.",
+   "situation": "usage"
+  },
+  {
+   "id": "p30",
+   "en": "Let me check with my team and get back to you.",
+   "ar": "دعني أراجع فريقي وأعود إليك.",
+   "situation": "closing"
+  },
+  {
+   "id": "p31",
+   "en": "That sounds interesting.",
+   "ar": "هذا يبدو مثيراً للاهتمام.",
+   "situation": "closing"
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "titleAr": "السؤال عن المادة الفعالة",
+   "long": false,
+   "turns": [
+    {
+     "supplier": "This is our new fungicide.",
+     "cueAr": "اسأله عن المادة الفعالة",
+     "accepted": [
+      "What's the active ingredient?",
+      "What is the active ingredient in it?"
+     ],
+     "keywords": [
+      [
+       "active ingredient"
+      ]
+     ],
+     "hints": [
+      "What's the active ...?",
+      "What's the ...",
+      "active"
+     ]
+    },
+    {
+     "supplier": "It's azoxystrobin.",
+     "cueAr": "اسأله عن التركيز",
+     "accepted": [
+      "What's the concentration?",
+      "And what is the concentration?"
+     ],
+     "keywords": [
+      [
+       "concentration",
+       "percent"
+      ]
+     ],
+     "hints": [
+      "What's the ...?",
+      "What's ...",
+      "concentration"
+     ]
+    },
+    {
+     "supplier": "Twenty five percent.",
+     "cueAr": "اسأله: هل هو SC؟",
+     "accepted": [
+      "Is it an SC?",
+      "Is it SC formulation?"
+     ],
+     "keywords": [
+      [
+       "sc"
+      ]
+     ],
+     "hints": [
+      "Is it an ...?",
+      "Is it ...",
+      "SC"
+     ]
+    },
+    {
+     "supplier": "Yes, twenty five SC.",
+     "cueAr": "اسأله على أي محاصيل يُستخدم",
+     "accepted": [
+      "Which crops is it used on?",
+      "What crops is it for?"
+     ],
+     "keywords": [
+      [
+       "crops",
+       "crop"
+      ]
+     ],
+     "hints": [
+      "Which ... is it used on?",
+      "Which crops ...",
+      "crops"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d2",
+   "titleAr": "التعبئة والملصق",
+   "long": false,
+   "turns": [
+    {
+     "supplier": "We can supply it in drums or bottles.",
+     "cueAr": "قل له إنك تحتاج عبوات لتر",
+     "accepted": [
+      "We need one liter bottles.",
+      "I need 1 liter bottles."
+     ],
+     "keywords": [
+      [
+       "need",
+       "want"
+      ],
+      [
+       "1"
+      ],
+      [
+       "liter",
+       "litre"
+      ]
+     ],
+     "hints": [
+      "We need ... liter bottles.",
+      "We need ...",
+      "liter"
+     ]
+    },
+    {
+     "supplier": "No problem. Twelve bottles per carton.",
+     "cueAr": "اسأله: هل يمكنهم طباعة الملصق بالعربي؟",
+     "accepted": [
+      "Can you print the label in Arabic?",
+      "Can you print our label in Arabic?"
+     ],
+     "keywords": [
+      [
+       "label"
+      ],
+      [
+       "arabic"
+      ]
+     ],
+     "hints": [
+      "Can you print the ... in Arabic?",
+      "Can you print ...",
+      "label"
+     ]
+    },
+    {
+     "supplier": "Yes, if you send us the text.",
+     "cueAr": "قل له إنك سترسل النص هذا الأسبوع",
+     "accepted": [
+      "I'll send the text this week.",
+      "I will send you the text this week."
+     ],
+     "keywords": [
+      [
+       "send"
+      ],
+      [
+       "text"
+      ],
+      [
+       "week"
+      ]
+     ],
+     "hints": [
+      "I'll ... the text this week.",
+      "I'll send ...",
+      "week"
+     ]
+    },
+    {
+     "supplier": "And the brand name?",
+     "cueAr": "قل له إنكم تريدون استخدام اسمكم التجاري",
+     "accepted": [
+      "We want to use our own brand name.",
+      "We'd like to use our brand name."
+     ],
+     "keywords": [
+      [
+       "want",
+       "like"
+      ],
+      [
+       "brand"
+      ]
+     ],
+     "hints": [
+      "We want to use our own ... name.",
+      "We want to use ...",
+      "brand"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d3",
+   "titleAr": "الاستخدام في الحقل",
+   "long": false,
+   "turns": [
+    {
+     "supplier": "It controls whitefly and aphids.",
+     "cueAr": "اسأله: هل هو جهازي أم بالملامسة؟",
+     "accepted": [
+      "Is it systemic or contact?",
+      "Is it systemic?"
+     ],
+     "keywords": [
+      [
+       "systemic"
+      ]
+     ],
+     "hints": [
+      "Is it ... or contact?",
+      "Is it ...",
+      "systemic"
+     ]
+    },
+    {
+     "supplier": "It's systemic.",
+     "cueAr": "اسأله عن معدل الاستخدام للهكتار",
+     "accepted": [
+      "What's the dose rate per hectare?",
+      "What is the dose per hectare?"
+     ],
+     "keywords": [
+      [
+       "dose"
+      ],
+      [
+       "hectare"
+      ]
+     ],
+     "hints": [
+      "What's the dose rate per ...?",
+      "What's the dose ...",
+      "hectare"
+     ]
+    },
+    {
+     "supplier": "Two hundred ml per hectare.",
+     "cueAr": "اسأله عن فترة الأمان قبل الحصاد",
+     "accepted": [
+      "What's the pre-harvest interval?",
+      "What is the pre harvest interval?"
+     ],
+     "keywords": [
+      [
+       "harvest"
+      ]
+     ],
+     "hints": [
+      "What's the pre-... interval?",
+      "What's the ...",
+      "harvest"
+     ]
+    },
+    {
+     "supplier": "Three days on vegetables.",
+     "cueAr": "قل له إن هذا ممتاز للخضار",
+     "accepted": [
+      "That's very good for vegetables.",
+      "That's great for vegetables."
+     ],
+     "keywords": [
+      [
+       "good",
+       "great"
+      ],
+      [
+       "vegetables"
+      ]
+     ],
+     "hints": [
+      "That's very ... for vegetables.",
+      "That's very ...",
+      "good"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d4",
+   "titleAr": "استفسار كامل عن منتج جديد",
+   "long": true,
+   "turns": [
+    {
+     "supplier": "Hello Saad, did you get our product list?",
+     "cueAr": "قل له نعم، وإنك مهتم بمبيد حشري",
+     "accepted": [
+      "Yes, I'm interested in an insecticide.",
+      "Yes, thanks. We are interested in an insecticide."
+     ],
+     "keywords": [
+      [
+       "yes"
+      ],
+      [
+       "insecticide"
+      ]
+     ],
+     "hints": [
+      "Yes, I'm interested in an ...",
+      "Yes, I'm interested ...",
+      "insecticide"
+     ]
+    },
+    {
+     "supplier": "We have imidacloprid and acetamiprid.",
+     "cueAr": "اسأله عن تركيز الإيميداكلوبريد",
+     "accepted": [
+      "What's the concentration of imidacloprid?",
+      "What is the concentration of the imidacloprid?"
+     ],
+     "keywords": [
+      [
+       "concentration"
+      ],
+      [
+       "imidacloprid"
+      ]
+     ],
+     "hints": [
+      "What's the concentration of ...?",
+      "What's the ...",
+      "concentration"
+     ]
+    },
+    {
+     "supplier": "Thirty five SC and seventy WG.",
+     "cueAr": "قل له إنك تفضل WG",
+     "accepted": [
+      "I prefer the WG.",
+      "We prefer WG."
+     ],
+     "keywords": [
+      [
+       "prefer"
+      ],
+      [
+       "wg"
+      ]
+     ],
+     "hints": [
+      "I prefer the ...",
+      "I prefer ...",
+      "WG"
+     ]
+    },
+    {
+     "supplier": "Good choice. What crops?",
+     "cueAr": "قل له: الطماطم والقطن",
+     "accepted": [
+      "Tomatoes and cotton.",
+      "Mainly tomatoes and cotton."
+     ],
+     "keywords": [
+      [
+       "tomatoes",
+       "tomato"
+      ],
+      [
+       "cotton"
+      ]
+     ],
+     "hints": [
+      "... and cotton.",
+      "Tomatoes ...",
+      "cotton"
+     ]
+    },
+    {
+     "supplier": "It works very well on whitefly in tomatoes.",
+     "cueAr": "اسأله عن أحجام العبوات",
+     "accepted": [
+      "What pack sizes do you have?",
+      "Which pack sizes do you have?"
+     ],
+     "keywords": [
+      [
+       "pack",
+       "packing"
+      ],
+      [
+       "sizes",
+       "size"
+      ]
+     ],
+     "hints": [
+      "What pack ... do you have?",
+      "What pack ...",
+      "sizes"
+     ]
+    },
+    {
+     "supplier": "Fifty grams, hundred grams and one kilo.",
+     "cueAr": "قل له إنك تحتاج عبوات مئة جرام",
+     "accepted": [
+      "We need the hundred gram packs.",
+      "I need 100 gram packs."
+     ],
+     "keywords": [
+      [
+       "need",
+       "want"
+      ],
+      [
+       "100"
+      ],
+      [
+       "gram",
+       "grams"
+      ]
+     ],
+     "hints": [
+      "We need the ... gram packs.",
+      "We need ...",
+      "hundred"
+     ]
+    },
+    {
+     "supplier": "OK. Anything else?",
+     "cueAr": "اطلب منه النشرة الفنية",
+     "accepted": [
+      "Can you send me the technical data sheet?",
+      "Please send me the data sheet."
+     ],
+     "keywords": [
+      [
+       "send"
+      ],
+      [
+       "data sheet"
+      ]
+     ],
+     "hints": [
+      "Can you send me the technical ... sheet?",
+      "Can you send me ...",
+      "data"
+     ]
+    },
+    {
+     "supplier": "Sure. And a sample?",
+     "cueAr": "قل له نعم، أرسل عينة من فضلك",
+     "accepted": [
+      "Yes, please send a sample.",
+      "Yes please, send me a sample."
+     ],
+     "keywords": [
+      [
+       "yes"
+      ],
+      [
+       "sample"
+      ]
+     ],
+     "hints": [
+      "Yes, please send a ...",
+      "Yes, please ...",
+      "sample"
+     ]
+    },
+    {
+     "supplier": "I'll send both today.",
+     "cueAr": "اشكره وقل له إنك ستراجع فريقك",
+     "accepted": [
+      "Thank you, I'll check with my team.",
+      "Thanks, let me check with my team."
+     ],
+     "keywords": [
+      [
+       "thank you",
+       "thanks"
+      ],
+      [
+       "team"
+      ]
+     ],
+     "hints": [
+      "Thank you, I'll check with my ...",
+      "Thank you, I'll ...",
+      "team"
+     ]
+    }
+   ]
+  }
+ ]
+}

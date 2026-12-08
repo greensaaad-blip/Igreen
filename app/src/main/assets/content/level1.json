@@ -1,0 +1,841 @@
+{
+ "number": 1,
+ "id": "basics",
+ "titleAr": "الأساسيات: التعارف والأرقام",
+ "terms": [
+  {
+   "id": "supplier",
+   "en": "supplier",
+   "ar": "المورد",
+   "example": "We have a new supplier from India.",
+   "exampleAr": "لدينا مورد جديد من الهند."
+  },
+  {
+   "id": "customer",
+   "en": "customer",
+   "ar": "العميل",
+   "example": "Our customers are farmers and shops.",
+   "exampleAr": "عملاؤنا مزارعون ومحلات."
+  },
+  {
+   "id": "company",
+   "en": "company",
+   "ar": "الشركة",
+   "example": "Our company is in Egypt.",
+   "exampleAr": "شركتنا في مصر."
+  },
+  {
+   "id": "distributor",
+   "en": "distributor",
+   "ar": "الموزع",
+   "example": "We are a distributor in Upper Egypt.",
+   "exampleAr": "نحن موزع في صعيد مصر."
+  },
+  {
+   "id": "importer",
+   "en": "importer",
+   "ar": "المستورد",
+   "example": "We are importers of pesticides and fertilizers.",
+   "exampleAr": "نحن مستوردون للمبيدات والأسمدة."
+  },
+  {
+   "id": "manufacturer",
+   "en": "manufacturer",
+   "ar": "المصنّع",
+   "example": "Are you the manufacturer or a trader?",
+   "exampleAr": "هل أنتم المصنّع أم تاجر؟"
+  },
+  {
+   "id": "owner",
+   "en": "owner",
+   "ar": "صاحب الشركة",
+   "example": "I'm the owner of the company.",
+   "exampleAr": "أنا صاحب الشركة."
+  },
+  {
+   "id": "manager",
+   "en": "sales manager",
+   "ar": "مدير المبيعات",
+   "example": "Let me talk to your sales manager.",
+   "exampleAr": "دعني أتحدث مع مدير المبيعات لديكم."
+  },
+  {
+   "id": "card",
+   "en": "business card",
+   "ar": "الكارت الشخصي",
+   "example": "Here is my business card.",
+   "exampleAr": "تفضل الكارت الخاص بي."
+  },
+  {
+   "id": "quantity",
+   "en": "quantity",
+   "ar": "الكمية",
+   "example": "What quantity do you need?",
+   "exampleAr": "ما الكمية التي تحتاجها؟"
+  },
+  {
+   "id": "price",
+   "en": "price",
+   "ar": "السعر",
+   "example": "What's the price per kilo?",
+   "exampleAr": "ما سعر الكيلو؟"
+  },
+  {
+   "id": "ton",
+   "en": "ton",
+   "ar": "طن",
+   "example": "We need ten tons.",
+   "exampleAr": "نحتاج عشرة أطنان."
+  },
+  {
+   "id": "kilo",
+   "en": "kilo",
+   "ar": "كيلو",
+   "example": "The price is five dollars a kilo.",
+   "exampleAr": "السعر خمسة دولارات للكيلو."
+  },
+  {
+   "id": "liter",
+   "en": "liter",
+   "ar": "لتر",
+   "example": "Each bottle is one liter.",
+   "exampleAr": "كل زجاجة لتر واحد."
+  },
+  {
+   "id": "carton",
+   "en": "carton",
+   "ar": "كرتونة",
+   "example": "There are twelve bottles in a carton.",
+   "exampleAr": "في الكرتونة اثنتا عشرة زجاجة."
+  },
+  {
+   "id": "container",
+   "en": "container",
+   "ar": "حاوية",
+   "example": "How many tons fit in one container?",
+   "exampleAr": "كم طناً تتسع له الحاوية الواحدة؟"
+  },
+  {
+   "id": "sample",
+   "en": "sample",
+   "ar": "عينة",
+   "example": "Can you send me a sample?",
+   "exampleAr": "هل يمكنك إرسال عينة لي؟"
+  },
+  {
+   "id": "order",
+   "en": "order",
+   "ar": "طلبية",
+   "example": "This is our first order.",
+   "exampleAr": "هذه أول طلبية لنا."
+  },
+  {
+   "id": "dollar",
+   "en": "US dollar",
+   "ar": "الدولار الأمريكي",
+   "example": "We pay in US dollars.",
+   "exampleAr": "ندفع بالدولار الأمريكي."
+  },
+  {
+   "id": "euro",
+   "en": "euro",
+   "ar": "اليورو",
+   "example": "Is the price in euros or dollars?",
+   "exampleAr": "هل السعر باليورو أم بالدولار؟"
+  },
+  {
+   "id": "pound",
+   "en": "Egyptian pound",
+   "ar": "الجنيه المصري",
+   "example": "Prices here are in Egyptian pounds.",
+   "exampleAr": "الأسعار هنا بالجنيه المصري."
+  },
+  {
+   "id": "meeting",
+   "en": "meeting",
+   "ar": "اجتماع",
+   "example": "Can we have a meeting next week?",
+   "exampleAr": "هل يمكننا عقد اجتماع الأسبوع القادم؟"
+  },
+  {
+   "id": "week",
+   "en": "next week",
+   "ar": "الأسبوع القادم",
+   "example": "I'll call you next week.",
+   "exampleAr": "سأتصل بك الأسبوع القادم."
+  },
+  {
+   "id": "month",
+   "en": "this month",
+   "ar": "هذا الشهر",
+   "example": "We need it this month.",
+   "exampleAr": "نحتاجها هذا الشهر."
+  }
+ ],
+ "phrases": [
+  {
+   "id": "p01",
+   "en": "Hello, nice to meet you.",
+   "ar": "مرحباً، سعيد بمعرفتك.",
+   "situation": "greeting"
+  },
+  {
+   "id": "p02",
+   "en": "Good morning. How are you?",
+   "ar": "صباح الخير. كيف حالك؟",
+   "situation": "greeting"
+  },
+  {
+   "id": "p03",
+   "en": "I'm fine, thank you. And you?",
+   "ar": "أنا بخير، شكراً. وأنت؟",
+   "situation": "greeting"
+  },
+  {
+   "id": "p04",
+   "en": "My name is Saad.",
+   "ar": "اسمي سعد.",
+   "situation": "introduction"
+  },
+  {
+   "id": "p05",
+   "en": "I'm the owner of the company.",
+   "ar": "أنا صاحب الشركة.",
+   "situation": "introduction"
+  },
+  {
+   "id": "p06",
+   "en": "We are an agricultural supplies company in Egypt.",
+   "ar": "نحن شركة مستلزمات زراعية في مصر.",
+   "situation": "company"
+  },
+  {
+   "id": "p07",
+   "en": "We sell pesticides, fertilizers and seeds.",
+   "ar": "نبيع المبيدات والأسمدة والتقاوي.",
+   "situation": "company"
+  },
+  {
+   "id": "p08",
+   "en": "We work with farmers and shops.",
+   "ar": "نتعامل مع المزارعين والمحلات.",
+   "situation": "company"
+  },
+  {
+   "id": "p09",
+   "en": "We've been in this business for ten years.",
+   "ar": "نعمل في هذا المجال منذ عشر سنوات.",
+   "situation": "company"
+  },
+  {
+   "id": "p10",
+   "en": "Here is my business card.",
+   "ar": "تفضل الكارت الخاص بي.",
+   "situation": "introduction"
+  },
+  {
+   "id": "p11",
+   "en": "Can I have your business card?",
+   "ar": "هل يمكنني أخذ الكارت الخاص بك؟",
+   "situation": "introduction"
+  },
+  {
+   "id": "p12",
+   "en": "Where is your factory?",
+   "ar": "أين مصنعكم؟",
+   "situation": "company"
+  },
+  {
+   "id": "p13",
+   "en": "Could you say that again, please?",
+   "ar": "هل يمكنك تكرار ذلك من فضلك؟",
+   "situation": "understanding"
+  },
+  {
+   "id": "p14",
+   "en": "Could you speak a little slower, please?",
+   "ar": "هل يمكنك التحدث أبطأ قليلاً من فضلك؟",
+   "situation": "understanding"
+  },
+  {
+   "id": "p15",
+   "en": "Sorry, I didn't catch that.",
+   "ar": "آسف، لم أفهم ذلك.",
+   "situation": "understanding"
+  },
+  {
+   "id": "p16",
+   "en": "Can you write it down for me?",
+   "ar": "هل يمكنك كتابتها لي؟",
+   "situation": "understanding"
+  },
+  {
+   "id": "p17",
+   "en": "How do you spell that?",
+   "ar": "كيف تتهجى ذلك؟",
+   "situation": "understanding"
+  },
+  {
+   "id": "p18",
+   "en": "What's your WhatsApp number?",
+   "ar": "ما رقم الواتساب الخاص بك؟",
+   "situation": "contact"
+  },
+  {
+   "id": "p19",
+   "en": "I'll send you a message on WhatsApp.",
+   "ar": "سأرسل لك رسالة على الواتساب.",
+   "situation": "contact"
+  },
+  {
+   "id": "p20",
+   "en": "Let's talk tomorrow at ten.",
+   "ar": "لنتحدث غداً الساعة العاشرة.",
+   "situation": "time"
+  },
+  {
+   "id": "p21",
+   "en": "Is next Monday OK for you?",
+   "ar": "هل يناسبك يوم الإثنين القادم؟",
+   "situation": "time"
+  },
+  {
+   "id": "p22",
+   "en": "What's the price per ton?",
+   "ar": "ما سعر الطن؟",
+   "situation": "numbers"
+  },
+  {
+   "id": "p23",
+   "en": "Is that in dollars or euros?",
+   "ar": "هل هذا بالدولار أم باليورو؟",
+   "situation": "numbers"
+  },
+  {
+   "id": "p24",
+   "en": "We need about twenty tons.",
+   "ar": "نحتاج حوالي عشرين طناً.",
+   "situation": "numbers"
+  },
+  {
+   "id": "p25",
+   "en": "How many liters in one carton?",
+   "ar": "كم لتراً في الكرتونة الواحدة؟",
+   "situation": "numbers"
+  },
+  {
+   "id": "p26",
+   "en": "The total is fifteen thousand dollars.",
+   "ar": "الإجمالي خمسة عشر ألف دولار.",
+   "situation": "numbers"
+  },
+  {
+   "id": "p27",
+   "en": "When can you deliver?",
+   "ar": "متى يمكنكم التسليم؟",
+   "situation": "time"
+  },
+  {
+   "id": "p28",
+   "en": "Thank you for your time.",
+   "ar": "شكراً على وقتك.",
+   "situation": "closing"
+  },
+  {
+   "id": "p29",
+   "en": "It was nice meeting you.",
+   "ar": "سعدت بلقائك.",
+   "situation": "closing"
+  },
+  {
+   "id": "p30",
+   "en": "Let's keep in touch.",
+   "ar": "لنبقَ على تواصل.",
+   "situation": "closing"
+  },
+  {
+   "id": "p31",
+   "en": "Have a good day.",
+   "ar": "أتمنى لك يوماً طيباً.",
+   "situation": "closing"
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "d1",
+   "titleAr": "التحية والتعارف",
+   "long": false,
+   "turns": [
+    {
+     "supplier": "Hello! I'm David from Green Chem. Nice to meet you.",
+     "cueAr": "رد التحية وقل له اسمك",
+     "accepted": [
+      "Nice to meet you too. My name is Saad.",
+      "Hello David, I'm Saad. Nice to meet you."
+     ],
+     "keywords": [
+      [
+       "nice to meet you"
+      ],
+      [
+       "saad"
+      ]
+     ],
+     "hints": [
+      "Nice to meet you too. My name is ...",
+      "Nice to meet you ...",
+      "nice"
+     ]
+    },
+    {
+     "supplier": "Where are you from?",
+     "cueAr": "قل له إنك من مصر",
+     "accepted": [
+      "I'm from Egypt.",
+      "We are from Egypt."
+     ],
+     "keywords": [
+      [
+       "egypt"
+      ]
+     ],
+     "hints": [
+      "I'm from ...",
+      "from ...",
+      "Egypt"
+     ]
+    },
+    {
+     "supplier": "What does your company do?",
+     "cueAr": "قل له إنكم تبيعون المبيدات والأسمدة",
+     "accepted": [
+      "We sell pesticides and fertilizers.",
+      "Our company sells pesticides and fertilizers."
+     ],
+     "keywords": [
+      [
+       "sell",
+       "sells",
+       "distribute"
+      ],
+      [
+       "pesticides"
+      ],
+      [
+       "fertilizers"
+      ]
+     ],
+     "hints": [
+      "We sell ... and ...",
+      "We sell ...",
+      "sell"
+     ]
+    },
+    {
+     "supplier": "Great. Here is my card.",
+     "cueAr": "اشكره واعطه الكارت الخاص بك",
+     "accepted": [
+      "Thank you. Here is my card.",
+      "Thanks, and here is my business card."
+     ],
+     "keywords": [
+      [
+       "thank you",
+       "thanks"
+      ],
+      [
+       "card"
+      ]
+     ],
+     "hints": [
+      "Thank you. Here is my ...",
+      "Thank you ...",
+      "card"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d2",
+   "titleAr": "طلب التكرار",
+   "long": false,
+   "turns": [
+    {
+     "supplier": "Our minimum order quantity is five hundred kilos per formulation.",
+     "cueAr": "لم تفهم، اطلب منه أن يكرر",
+     "accepted": [
+      "Sorry, could you say that again please?",
+      "Could you repeat that please?"
+     ],
+     "keywords": [
+      [
+       "again",
+       "repeat"
+      ]
+     ],
+     "hints": [
+      "Sorry, could you say that ...",
+      "Could you ...",
+      "again"
+     ]
+    },
+    {
+     "supplier": "Sure. Minimum order is five hundred kilos.",
+     "cueAr": "اسأله: كم كيلو بالضبط؟",
+     "accepted": [
+      "How many kilos exactly?",
+      "Sorry, how many kilos?"
+     ],
+     "keywords": [
+      [
+       "how many"
+      ],
+      [
+       "kilos",
+       "kilo"
+      ]
+     ],
+     "hints": [
+      "How many ... exactly?",
+      "How many ...",
+      "kilos"
+     ]
+    },
+    {
+     "supplier": "Five hundred.",
+     "cueAr": "اطلب منه أن يكتبها لك",
+     "accepted": [
+      "Can you write it down for me please?",
+      "Could you write it down please?"
+     ],
+     "keywords": [
+      [
+       "write"
+      ]
+     ],
+     "hints": [
+      "Can you write it ... for me?",
+      "Can you write ...",
+      "write"
+     ]
+    },
+    {
+     "supplier": "No problem, I'll send it on WhatsApp.",
+     "cueAr": "اشكره وقل له إنك في الانتظار",
+     "accepted": [
+      "Thank you, I'll wait for your message.",
+      "Thanks, I will wait."
+     ],
+     "keywords": [
+      [
+       "thank you",
+       "thanks"
+      ],
+      [
+       "wait"
+      ]
+     ],
+     "hints": [
+      "Thank you, I'll ... for your message.",
+      "Thank you, I'll ...",
+      "wait"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d3",
+   "titleAr": "الأرقام والعملة",
+   "long": false,
+   "turns": [
+    {
+     "supplier": "The price is three thousand two hundred per ton.",
+     "cueAr": "اسأله: بالدولار أم باليورو؟",
+     "accepted": [
+      "Is that in dollars or euros?",
+      "Dollars or euros?"
+     ],
+     "keywords": [
+      [
+       "dollars",
+       "dollar"
+      ],
+      [
+       "euros",
+       "euro"
+      ]
+     ],
+     "hints": [
+      "Is that in ... or ...?",
+      "Dollars or ...?",
+      "dollars"
+     ]
+    },
+    {
+     "supplier": "In US dollars.",
+     "cueAr": "قل له إنك تحتاج عشرين طناً",
+     "accepted": [
+      "We need twenty tons.",
+      "I need 20 tons."
+     ],
+     "keywords": [
+      [
+       "need",
+       "want"
+      ],
+      [
+       "20"
+      ],
+      [
+       "tons",
+       "ton"
+      ]
+     ],
+     "hints": [
+      "We need ... tons.",
+      "We need ...",
+      "twenty"
+     ]
+    },
+    {
+     "supplier": "Twenty tons is fine.",
+     "cueAr": "اسأله عن الإجمالي",
+     "accepted": [
+      "So what's the total?",
+      "What is the total price?"
+     ],
+     "keywords": [
+      [
+       "total"
+      ]
+     ],
+     "hints": [
+      "So what's the ...?",
+      "What's the ...",
+      "total"
+     ]
+    },
+    {
+     "supplier": "The total is sixty four thousand dollars.",
+     "cueAr": "كرر الرقم لتتأكد",
+     "accepted": [
+      "Sixty four thousand dollars, right?",
+      "So the total is 64000 dollars?"
+     ],
+     "keywords": [
+      [
+       "64000"
+      ],
+      [
+       "dollars",
+       "dollar"
+      ]
+     ],
+     "hints": [
+      "... thousand dollars, right?",
+      "Sixty four ...",
+      "64000"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d4",
+   "titleAr": "أول لقاء في معرض تجاري",
+   "long": true,
+   "turns": [
+    {
+     "supplier": "Good morning! Welcome to our booth.",
+     "cueAr": "رد تحية الصباح",
+     "accepted": [
+      "Good morning, thank you.",
+      "Good morning. Thanks."
+     ],
+     "keywords": [
+      [
+       "good morning"
+      ]
+     ],
+     "hints": [
+      "Good morning, thank ...",
+      "Good ...",
+      "morning"
+     ]
+    },
+    {
+     "supplier": "I'm Anna, export manager. And you are?",
+     "cueAr": "عرّفه بنفسك وقل إنك صاحب الشركة",
+     "accepted": [
+      "I'm Saad, the owner of the company.",
+      "My name is Saad and I'm the owner."
+     ],
+     "keywords": [
+      [
+       "saad"
+      ],
+      [
+       "owner"
+      ]
+     ],
+     "hints": [
+      "I'm Saad, the ... of the company.",
+      "I'm Saad, the ...",
+      "owner"
+     ]
+    },
+    {
+     "supplier": "Nice to meet you, Saad. Which company?",
+     "cueAr": "قل لها إن شركتكم شركة مستلزمات زراعية في مصر",
+     "accepted": [
+      "We are an agricultural supplies company in Egypt.",
+      "An agricultural supplies company in Egypt."
+     ],
+     "keywords": [
+      [
+       "agricultural"
+      ],
+      [
+       "egypt"
+      ]
+     ],
+     "hints": [
+      "We are an ... supplies company in ...",
+      "We are an ...",
+      "agricultural"
+     ]
+    },
+    {
+     "supplier": "Are you importers or distributors?",
+     "cueAr": "قل لها إنكم مستوردون وموزعون",
+     "accepted": [
+      "We are importers and distributors.",
+      "Both, importers and distributors."
+     ],
+     "keywords": [
+      [
+       "importers",
+       "importer"
+      ],
+      [
+       "distributors",
+       "distributor"
+      ]
+     ],
+     "hints": [
+      "We are ... and ...",
+      "We are ...",
+      "importers"
+     ]
+    },
+    {
+     "supplier": "How long have you been in this business?",
+     "cueAr": "قل لها منذ عشر سنوات",
+     "accepted": [
+      "For ten years.",
+      "We've been in this business for 10 years."
+     ],
+     "keywords": [
+      [
+       "10"
+      ],
+      [
+       "years",
+       "year"
+      ]
+     ],
+     "hints": [
+      "For ... years.",
+      "For ...",
+      "ten"
+     ]
+    },
+    {
+     "supplier": "What products are you interested in?",
+     "cueAr": "قل لها إنك مهتم بالمبيدات الفطرية",
+     "accepted": [
+      "I'm interested in fungicides.",
+      "We are interested in fungicides."
+     ],
+     "keywords": [
+      [
+       "interested"
+      ],
+      [
+       "fungicides",
+       "fungicide"
+      ]
+     ],
+     "hints": [
+      "I'm interested in ...",
+      "I'm interested ...",
+      "fungicides"
+     ]
+    },
+    {
+     "supplier": "Perfect. Can I have your business card?",
+     "cueAr": "أعطها الكارت واطلب الكارت الخاص بها",
+     "accepted": [
+      "Sure, here is my card. Can I have yours?",
+      "Of course. Here is my card, and can I have your card?"
+     ],
+     "keywords": [
+      [
+       "here is"
+      ],
+      [
+       "card"
+      ],
+      [
+       "yours",
+       "your card"
+      ]
+     ],
+     "hints": [
+      "Sure, here is my card. Can I have ...?",
+      "Here is my card ...",
+      "yours"
+     ]
+    },
+    {
+     "supplier": "Here you are. Let's keep in touch.",
+     "cueAr": "قل لها إنك ستراسلها على الواتساب",
+     "accepted": [
+      "Thank you. I'll message you on WhatsApp.",
+      "Thanks, I will send you a message on WhatsApp."
+     ],
+     "keywords": [
+      [
+       "whatsapp"
+      ],
+      [
+       "message"
+      ]
+     ],
+     "hints": [
+      "Thank you. I'll ... you on WhatsApp.",
+      "I'll message you ...",
+      "WhatsApp"
+     ]
+    },
+    {
+     "supplier": "Great. Have a nice day!",
+     "cueAr": "ودّعها",
+     "accepted": [
+      "Thank you, you too. Have a nice day.",
+      "You too, it was nice meeting you."
+     ],
+     "keywords": [
+      [
+       "you too"
+      ]
+     ],
+     "hints": [
+      "Thank you, ... too.",
+      "You ...",
+      "too"
+     ]
+    }
+   ]
+  }
+ ]
+}

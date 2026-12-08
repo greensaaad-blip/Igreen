@@ -38,5 +38,6 @@ class AnswerMatcherTest {
         assertEquals(listOf("i", "am", "15", "percent"), Normalizer.normalize("I'm fifteen percent"))
         assertEquals(listOf("2500"), Normalizer.normalize("two thousand five hundred"))
         assertEquals(listOf("15", "percent"), Normalizer.normalize("15%"))
+        assertEquals(listOf("pre", "harvest"), Normalizer.normalize("pre-harvest"))
     }
 }

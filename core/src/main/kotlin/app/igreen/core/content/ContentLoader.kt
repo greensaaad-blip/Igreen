@@ -1,6 +1,8 @@
 package app.igreen.core.content
 
+import app.igreen.core.placement.PlacementItem
 import kotlinx.serialization.SerializationException
+import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
 
 object ContentLoader {
@@ -16,6 +18,18 @@ object ContentLoader {
         }
         validate(level)
         return level
+    }
+
+    fun parsePlacement(text: String): List<PlacementItem> {
+        val items = try {
+            json.decodeFromString(ListSerializer(PlacementItem.serializer()), text)
+        } catch (e: SerializationException) {
+            throw ContentException("placement: ${e.message}")
+        } catch (e: IllegalArgumentException) {
+            throw ContentException("placement: ${e.message}")
+        }
+        items.forEachIndexed { i, it -> validateTurn(it.turn, "placement[$i].turn") }
+        return items
     }
 
     private fun validate(l: Level) {

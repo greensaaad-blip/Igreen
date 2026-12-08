@@ -1,0 +1,93 @@
+import sys; sys.path.insert(0, "tools/content")
+from common import *
+L = {"number": 2, "id": "product", "titleAr": "الاستفسار عن المنتج"}
+L["terms"] = terms([
+ ("ai","active ingredient","المادة الفعالة","What's the active ingredient?","ما المادة الفعالة؟"),
+ ("conc","concentration","التركيز","What's the concentration of this product?","ما تركيز هذا المنتج؟"),
+ ("form","formulation","التركيبة (نوع المستحضر)","What formulations do you have?","ما أنواع المستحضرات المتوفرة لديكم؟"),
+ ("ec","EC (emulsifiable concentrate)","مركز قابل للاستحلاب","We need the EC formulation.","نحتاج مستحضر EC."),
+ ("wp","WP (wettable powder)","مسحوق قابل للبلل","Do you have it as a WP?","هل يتوفر على شكل WP؟"),
+ ("sc","SC (suspension concentrate)","معلق مركز","The SC is easier for farmers.","مستحضر SC أسهل على المزارعين."),
+ ("wg","WG (water dispersible granules)","حبيبات قابلة للانتشار في الماء","WG has less dust.","مستحضر WG غباره أقل."),
+ ("sl","SL (soluble liquid)","سائل قابل للذوبان","Glyphosate is usually SL.","الجليفوسات غالباً يكون SL."),
+ ("tech","technical grade","المادة الخام (تكنيكال)","Do you sell technical grade too?","هل تبيعون المادة الخام أيضاً؟"),
+ ("purity","purity","درجة النقاوة","What's the purity of the technical?","ما درجة نقاوة المادة الخام؟"),
+ ("insect","insecticide","مبيد حشري","We need an insecticide for whitefly.","نحتاج مبيداً حشرياً للذبابة البيضاء."),
+ ("fung","fungicide","مبيد فطري","This fungicide is for downy mildew.","هذا المبيد الفطري للبياض الزغبي."),
+ ("herb","herbicide","مبيد حشائش","Which herbicide do you recommend?","أي مبيد حشائش تنصح به؟"),
+ ("pest","pest","آفة","What pests does it control?","ما الآفات التي يكافحها؟"),
+ ("disease","disease","مرض","It works on many leaf diseases.","يعمل على أمراض أوراق كثيرة."),
+ ("crop","crop","محصول","Which crops is it registered on?","على أي محاصيل هو مسجل؟"),
+ ("dose","dose rate","معدل الاستخدام","What's the dose rate per feddan?","ما معدل الاستخدام للفدان؟"),
+ ("pack","pack size","حجم العبوة","What pack sizes do you have?","ما أحجام العبوات المتوفرة لديكم؟"),
+ ("label","label","الملصق","Can you print the label in Arabic?","هل يمكنكم طباعة الملصق بالعربي؟"),
+ ("shelf","shelf life","مدة الصلاحية","The shelf life is two years.","مدة الصلاحية سنتان."),
+ ("phi","pre-harvest interval","فترة الأمان قبل الحصاد","What's the pre-harvest interval on tomatoes?","ما فترة الأمان قبل حصاد الطماطم؟"),
+ ("mode","mode of action","طريقة التأثير","Is it systemic or contact?","هل هو جهازي أم بالملامسة؟"),
+ ("systemic","systemic","جهازي","This is a systemic fungicide.","هذا مبيد فطري جهازي."),
+ ("contact","contact","بالملامسة","It's a contact insecticide.","هذا مبيد حشري بالملامسة."),
+])
+L["phrases"] = phrases([
+ ("p01","What's the active ingredient?","ما المادة الفعالة؟","ingredient"),
+ ("p02","What's the concentration?","ما التركيز؟","ingredient"),
+ ("p03","Is it twenty five percent EC?","هل هو 25% EC؟","ingredient"),
+ ("p04","Do you have it as a WG?","هل يتوفر على شكل WG؟","formulation"),
+ ("p05","Which formulations do you make?","ما المستحضرات التي تصنعونها؟","formulation"),
+ ("p06","Do you sell the technical too?","هل تبيعون المادة الخام أيضاً؟","formulation"),
+ ("p07","What's the purity of the technical?","ما نقاوة المادة الخام؟","ingredient"),
+ ("p08","Is it a mixture of two active ingredients?","هل هو خليط من مادتين فعالتين؟","ingredient"),
+ ("p09","Which crops is it used on?","على أي محاصيل يُستخدم؟","usage"),
+ ("p10","What pests does it control?","ما الآفات التي يكافحها؟","usage"),
+ ("p11","Does it work on whitefly?","هل يعمل على الذبابة البيضاء؟","usage"),
+ ("p12","Is it systemic or contact?","هل هو جهازي أم بالملامسة؟","usage"),
+ ("p13","What's the dose rate per hectare?","ما معدل الاستخدام للهكتار؟","usage"),
+ ("p14","One feddan is about zero point four two hectares.","الفدان حوالي 0.42 هكتار.","usage"),
+ ("p15","What's the pre-harvest interval?","ما فترة الأمان قبل الحصاد؟","usage"),
+ ("p16","Can farmers mix it with other products?","هل يمكن للمزارعين خلطه بمنتجات أخرى؟","usage"),
+ ("p17","What pack sizes do you have?","ما أحجام العبوات لديكم؟","packing"),
+ ("p18","We need one liter bottles.","نحتاج عبوات لتر.","packing"),
+ ("p19","Can you pack it in small sachets?","هل يمكنكم تعبئته في أكياس صغيرة؟","packing"),
+ ("p20","Can you print our label in Arabic?","هل يمكنكم طباعة ملصقنا بالعربي؟","packing"),
+ ("p21","Can we use our own brand name?","هل يمكننا استخدام اسمنا التجاري؟","packing"),
+ ("p22","What's the shelf life?","ما مدة الصلاحية؟","quality"),
+ ("p23","How should it be stored?","كيف يجب تخزينه؟","quality"),
+ ("p24","Is this product registered in Egypt?","هل هذا المنتج مسجل في مصر؟","quality"),
+ ("p25","Which countries do you export it to?","إلى أي دول تصدرونه؟","quality"),
+ ("p26","Can you send me the technical data sheet?","هل يمكنك إرسال النشرة الفنية لي؟","documents"),
+ ("p27","Do you have field trial results?","هل لديكم نتائج تجارب حقلية؟","documents"),
+ ("p28","How is it different from the original brand?","ما الفرق بينه وبين المنتج الأصلي؟","quality"),
+ ("p29","Our farmers are asking for something stronger.","مزارعونا يطلبون شيئاً أقوى.","usage"),
+ ("p30","Let me check with my team and get back to you.","دعني أراجع فريقي وأعود إليك.","closing"),
+ ("p31","That sounds interesting.","هذا يبدو مثيراً للاهتمام.","closing"),
+])
+d1 = D("d1","السؤال عن المادة الفعالة",False,[
+ T("This is our new fungicide.","اسأله عن المادة الفعالة",["What's the active ingredient?","What is the active ingredient in it?"],[["active ingredient"]],["What's the active ...?","What's the ...","active"]),
+ T("It's azoxystrobin.","اسأله عن التركيز",["What's the concentration?","And what is the concentration?"],[["concentration","percent"]],["What's the ...?","What's ...","concentration"]),
+ T("Twenty five percent.","اسأله: هل هو SC؟",["Is it an SC?","Is it SC formulation?"],[["sc"]],["Is it an ...?","Is it ...","SC"]),
+ T("Yes, twenty five SC.","اسأله على أي محاصيل يُستخدم",["Which crops is it used on?","What crops is it for?"],[["crops","crop"]],["Which ... is it used on?","Which crops ...","crops"]),
+])
+d2 = D("d2","التعبئة والملصق",False,[
+ T("We can supply it in drums or bottles.","قل له إنك تحتاج عبوات لتر",["We need one liter bottles.","I need 1 liter bottles."],[["need","want"],["1"],["liter","litre"]],["We need ... liter bottles.","We need ...","liter"]),
+ T("No problem. Twelve bottles per carton.","اسأله: هل يمكنهم طباعة الملصق بالعربي؟",["Can you print the label in Arabic?","Can you print our label in Arabic?"],[["label"],["arabic"]],["Can you print the ... in Arabic?","Can you print ...","label"]),
+ T("Yes, if you send us the text.","قل له إنك سترسل النص هذا الأسبوع",["I'll send the text this week.","I will send you the text this week."],[["send"],["text"],["week"]],["I'll ... the text this week.","I'll send ...","week"]),
+ T("And the brand name?","قل له إنكم تريدون استخدام اسمكم التجاري",["We want to use our own brand name.","We'd like to use our brand name."],[["want","like"],["brand"]],["We want to use our own ... name.","We want to use ...","brand"]),
+])
+d3 = D("d3","الاستخدام في الحقل",False,[
+ T("It controls whitefly and aphids.","اسأله: هل هو جهازي أم بالملامسة؟",["Is it systemic or contact?","Is it systemic?"],[["systemic"]],["Is it ... or contact?","Is it ...","systemic"]),
+ T("It's systemic.","اسأله عن معدل الاستخدام للهكتار",["What's the dose rate per hectare?","What is the dose per hectare?"],[["dose"],["hectare"]],["What's the dose rate per ...?","What's the dose ...","hectare"]),
+ T("Two hundred ml per hectare.","اسأله عن فترة الأمان قبل الحصاد",["What's the pre-harvest interval?","What is the pre harvest interval?"],[["harvest"]],["What's the pre-... interval?","What's the ...","harvest"]),
+ T("Three days on vegetables.","قل له إن هذا ممتاز للخضار",["That's very good for vegetables.","That's great for vegetables."],[["good","great"],["vegetables"]],["That's very ... for vegetables.","That's very ...","good"]),
+])
+d4 = D("d4","استفسار كامل عن منتج جديد",True,[
+ T("Hello Saad, did you get our product list?","قل له نعم، وإنك مهتم بمبيد حشري",["Yes, I'm interested in an insecticide.","Yes, thanks. We are interested in an insecticide."],[["yes"],["insecticide"]],["Yes, I'm interested in an ...","Yes, I'm interested ...","insecticide"]),
+ T("We have imidacloprid and acetamiprid.","اسأله عن تركيز الإيميداكلوبريد",["What's the concentration of imidacloprid?","What is the concentration of the imidacloprid?"],[["concentration"],["imidacloprid"]],["What's the concentration of ...?","What's the ...","concentration"]),
+ T("Thirty five SC and seventy WG.","قل له إنك تفضل WG",["I prefer the WG.","We prefer WG."],[["prefer"],["wg"]],["I prefer the ...","I prefer ...","WG"]),
+ T("Good choice. What crops?","قل له: الطماطم والقطن",["Tomatoes and cotton.","Mainly tomatoes and cotton."],[["tomatoes","tomato"],["cotton"]],["... and cotton.","Tomatoes ...","cotton"]),
+ T("It works very well on whitefly in tomatoes.","اسأله عن أحجام العبوات",["What pack sizes do you have?","Which pack sizes do you have?"],[["pack","packing"],["sizes","size"]],["What pack ... do you have?","What pack ...","sizes"]),
+ T("Fifty grams, hundred grams and one kilo.","قل له إنك تحتاج عبوات مئة جرام",["We need the hundred gram packs.","I need 100 gram packs."],[["need","want"],["100"],["gram","grams"]],["We need the ... gram packs.","We need ...","hundred"]),
+ T("OK. Anything else?","اطلب منه النشرة الفنية",["Can you send me the technical data sheet?","Please send me the data sheet."],[["send"],["data sheet"]],["Can you send me the technical ... sheet?","Can you send me ...","data"]),
+ T("Sure. And a sample?","قل له نعم، أرسل عينة من فضلك",["Yes, please send a sample.","Yes please, send me a sample."],[["yes"],["sample"]],["Yes, please send a ...","Yes, please ...","sample"]),
+ T("I'll send both today.","اشكره وقل له إنك ستراجع فريقك",["Thank you, I'll check with my team.","Thanks, let me check with my team."],[["thank you","thanks"],["team"]],["Thank you, I'll check with my ...","Thank you, I'll ...","team"]),
+])
+L["dialogues"] = [d1, d2, d3, d4]
+save("app/src/main/assets/content/level2.json", L)

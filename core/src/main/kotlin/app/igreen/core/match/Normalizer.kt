@@ -22,7 +22,7 @@ object Normalizer {
     )
 
     fun normalize(text: String): List<String> {
-        var s = text.lowercase().replace('’', '\'').replace("%", " percent ")
+        var s = text.lowercase().replace('’', '\'').replace("%", " percent ").replace('-', ' ')
         s = s.replace(Regex("(\\d),(\\d{3})"), "$1$2")
         val words = s.split(Regex("\\s+")).filter { it.isNotBlank() }.flatMap { w ->
             val clean = w.trim { !it.isLetterOrDigit() && it != '\'' }
