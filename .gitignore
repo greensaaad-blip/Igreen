@@ -1,0 +1,13 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.superpowers/
+*.keystore
+*.jks
+app/libs/*.aar
+captures/
+gradle/wrapper/
+gradlew
+gradlew.bat
