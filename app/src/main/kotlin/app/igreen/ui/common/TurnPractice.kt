@@ -6,10 +6,23 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Assignment
+import androidx.compose.material.icons.outlined.Keyboard
+import androidx.compose.material.icons.outlined.Lightbulb
+import androidx.compose.material.icons.outlined.WarningAmber
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -18,7 +31,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
@@ -28,12 +45,15 @@ import app.igreen.core.match.MatchResult
 import app.igreen.core.match.Verdict
 import app.igreen.core.progress.Gate
 import app.igreen.speech.ModelState
+import app.igreen.ui.theme.Brand
 import kotlinx.coroutines.launch
 
 /**
- * One turn: play the line, show the Arabic cue and hints, take a spoken (or typed) answer,
- * and report the verdict. Failed attempts are stored so the typing fallback survives restarts.
+ * One turn as a short chat: the supplier's bubble, the Arabic task, hints, a big microphone,
+ * then the learner's bubble and a coloured verdict. Failed attempts are stored so the typing
+ * fallback survives restarts.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun TurnPractice(
     turnKey: String,
@@ -95,28 +115,61 @@ fun TurnPractice(
     LaunchedEffect(turnKey) { failed = c.progress.failedAttempts(turnKey) }
     LaunchedEffect(turnKey, ready) { if (autoPlay && ready) play() }
 
-    Panel {
-        if (showSupplierText) En(turn.supplier, 20)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            PlayButton(enabled = ready && !listening, busy = busy) { play() }
-        }
-        Text(turn.cueAr, fontSize = 18.sp, color = MaterialTheme.colorScheme.primary)
-        if (hints.isNotEmpty()) {
-            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text("تلميح:", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                hints.forEach { En(it, 15) }
+    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        SupplierBubble(if (showSupplierText) turn.supplier else null, playing = busy, canPlay = ready && !listening) { play() }
+
+        Surface(color = Brand.SunSoft, shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth()) {
+            Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Icon(Icons.Outlined.Assignment, null, tint = Brand.Close, modifier = Modifier.size(24.dp))
+                Column {
+                    Text("المطلوب منك", fontSize = 12.sp, color = Brand.Close)
+                    Text(turn.cueAr, style = MaterialTheme.typography.titleMedium, color = Brand.Ink)
+                }
             }
         }
+
+        if (hints.isNotEmpty()) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Icon(Icons.Outlined.Lightbulb, null, tint = Brand.Sun, modifier = Modifier.size(18.dp))
+                Text("كلمات تساعدك", fontSize = 13.sp, color = Brand.Muted)
+            }
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    hints.forEach { h ->
+                        Surface(color = Brand.Mint, shape = MaterialTheme.shapes.small) {
+                            Text(h, Modifier.padding(horizontal = 12.dp, vertical = 6.dp), fontSize = 15.sp, color = Brand.Forest)
+                        }
+                    }
+                }
+            }
+        }
+
         val canSpeak = ready && !micDenied
         if (canSpeak) {
-            MicButton("تكلم", listening, enabled = !busy) { if (micAllowed) listen() else permission.launch(Manifest.permission.RECORD_AUDIO) }
+            MicButton("اضغط وتكلم", listening, enabled = !busy) {
+                if (micAllowed) listen() else permission.launch(Manifest.permission.RECORD_AUDIO)
+            }
         }
         if (!canSpeak || Gate.offerTyping(failed)) {
-            if (micDenied) Text("يمكنك السماح بالميكروفون من الإعدادات.", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            if (canSpeak) Text("اكتب بدلاً من الكلام:", fontSize = 14.sp)
+            if (micDenied) Text("يمكنك السماح بالميكروفون من إعدادات الهاتف.", fontSize = 13.sp, color = Brand.Muted)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Icon(Icons.Outlined.Keyboard, null, tint = Brand.Muted, modifier = Modifier.size(18.dp))
+                Text(if (canSpeak) "أو اكتب إجابتك:" else "اكتب إجابتك:", fontSize = 14.sp, color = Brand.Muted)
+            }
             TypeAnswer { judge(it) }
         }
-        problem?.let { Text(it, fontSize = 14.sp, color = MaterialTheme.colorScheme.error) }
-        result?.let { r -> VerdictView(heard, r, turn.accepted.first(), r.missingGroups.map { turn.keywords[it].first() }) }
+
+        problem?.let {
+            Surface(color = Brand.BadSoft, shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth()) {
+                Row(Modifier.padding(12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Outlined.WarningAmber, null, tint = Brand.Bad)
+                    Text(it, fontSize = 14.sp, color = Brand.Bad)
+                }
+            }
+        }
+        result?.let { r ->
+            if (heard.isNotBlank()) LearnerBubble(heard, r.verdict)
+            VerdictView(r, turn.accepted.first(), r.missingGroups.map { turn.keywords[it].first() })
+        }
     }
 }

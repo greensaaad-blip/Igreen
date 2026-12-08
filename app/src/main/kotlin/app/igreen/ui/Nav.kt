@@ -8,7 +8,14 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.Replay
-import androidx.compose.material.icons.outlined.School
+import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Eco
+import androidx.compose.foundation.layout.Row
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.ui.graphics.Color
+import app.igreen.ui.theme.Brand
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -47,7 +54,7 @@ import kotlinx.coroutines.flow.map
 private data class Tab(val route: String, val label: String, val icon: ImageVector)
 
 private val Tabs = listOf(
-    Tab("levels", "الدروس", Icons.Outlined.School),
+    Tab("levels", "الرئيسية", Icons.Outlined.Home),
     Tab("glossary", "القاموس", Icons.AutoMirrored.Outlined.MenuBook),
     Tab("review", "المراجعة", Icons.Outlined.Replay),
 )
@@ -79,7 +86,13 @@ private fun MainNav() {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("آي جرين") },
+                title = {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Outlined.Eco, null, tint = Brand.Leaf)
+                        Text("  آي جرين", style = MaterialTheme.typography.titleLarge, color = Brand.Forest)
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Brand.Paper),
                 navigationIcon = {
                     if (!top) IconButton(onClick = { nav.popBackStack() }) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, "رجوع") }
                 },
@@ -89,20 +102,23 @@ private fun MainNav() {
             )
         },
         bottomBar = {
-            if (top) NavigationBar {
+            if (top) NavigationBar(containerColor = Color.White) {
                 Tabs.forEach { t ->
                     NavigationBarItem(
                         selected = route == t.route,
                         onClick = { nav.go(t.route) },
                         icon = { Icon(t.icon, contentDescription = null) },
                         label = { Text(t.label) },
+                        colors = NavigationBarItemDefaults.colors(
+                            selectedIconColor = Brand.Forest, selectedTextColor = Brand.Forest, indicatorColor = Brand.Mint,
+                        ),
                     )
                 }
             }
         },
     ) { pad ->
         NavHost(nav, startDestination = "levels", modifier = Modifier.padding(pad)) {
-            composable("levels") { LevelsScreen(onOpen = { nav.navigate("level/$it") }) }
+            composable("levels") { LevelsScreen(onOpen = { nav.navigate("level/$it") }, onReview = { nav.go("review") }) }
             composable("glossary") { GlossaryScreen() }
             composable("review") { ReviewScreen() }
             composable("level/{n}") { e ->
