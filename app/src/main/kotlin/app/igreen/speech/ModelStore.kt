@@ -1,0 +1,139 @@
+package app.igreen.speech
+
+import android.content.Context
+import app.igreen.core.download.DownloadPlan
+import app.igreen.core.download.ModelFile
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.withContext
+import java.io.File
+import java.io.FileOutputStream
+import java.io.RandomAccessFile
+import java.net.HttpURLConnection
+import java.net.URL
+import java.security.MessageDigest
+
+sealed interface ModelState {
+    data object Missing : ModelState
+    data class Downloading(val percent: Int) : ModelState
+    data class Failed(val messageAr: String) : ModelState
+    data object Ready : ModelState
+}
+
+class ModelStore(private val context: Context) {
+    companion object {
+        private const val ASR = "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-en-20M-2023-02-17/resolve/main"
+        private const val TTS = "https://huggingface.co/csukuangfj/vits-piper-en_US-lessac-medium/resolve/main"
+
+        val ASR_ENCODER = ModelFile("asr-encoder.int8.onnx", "$ASR/encoder-epoch-99-avg-1.int8.onnx",
+            "3810755ce7c3ab26b42a8bcf39d191308fa27fb0f53358823ba46141d03b7eb3", 42_845_182)
+        val ASR_DECODER = ModelFile("asr-decoder.onnx", "$ASR/decoder-epoch-99-avg-1.onnx",
+            "45a7f940ecfb53d89fa270ad11b88b961e53a317203eb24b1c8e95ed208b0f30", 2_092_272)
+        val ASR_JOINER = ModelFile("asr-joiner.int8.onnx", "$ASR/joiner-epoch-99-avg-1.int8.onnx",
+            "e085d73b593cf9b0707f370dbd656d58327d3fe36d80d849202ef81df02cb01e", 259_572)
+        val ASR_TOKENS = ModelFile("asr-tokens.txt", "$ASR/tokens.txt",
+            "49e3c2646595fd907228b3c6787069658f67b17377c60aeb8619c4551b2316fb", 5_048)
+        val TTS_MODEL = ModelFile("tts-en_US-lessac-medium.onnx", "$TTS/en_US-lessac-medium.onnx",
+            "ea793a648ce0370665f99fbf891eae3b3a973565c72b08534bb5b2c04e8f2332", 63_201_425)
+        val TTS_TOKENS = ModelFile("tts-tokens.txt", "$TTS/tokens.txt",
+            "87c8ef66eae5473ed0cc0366b3964c736ca6c5f676c979522ea31234e47430b9", 921)
+
+        val ALL = listOf(ASR_ENCODER, ASR_DECODER, ASR_JOINER, ASR_TOKENS, TTS_MODEL, TTS_TOKENS)
+        val TOTAL_BYTES = ALL.sumOf { it.bytes }
+    }
+
+    val dir: File = File(context.filesDir, "models").apply { mkdirs() }
+    val espeakDir: File = File(context.filesDir, "espeak-ng-data")
+    private val verifiedMarker = File(dir, "verified.txt")
+
+    private val _state = MutableStateFlow<ModelState>(if (pending().isEmpty()) ModelState.Ready else ModelState.Missing)
+    val state: StateFlow<ModelState> = _state
+
+    fun path(f: ModelFile): String = File(dir, f.name).absolutePath
+
+    private fun verified(): Set<String> = if (verifiedMarker.exists()) verifiedMarker.readLines().toSet() else emptySet()
+
+    private fun pending(): List<ModelFile> =
+        DownloadPlan.next(ALL, ALL.associate { it.name to File(dir, it.name).length() }, verified())
+
+    suspend fun ensure() = withContext(Dispatchers.IO) {
+        try {
+            copyEspeak()
+            val todo = pending()
+            var done = TOTAL_BYTES - todo.sumOf { it.bytes }
+            for (f in todo) {
+                val file = File(dir, f.name)
+                if (file.length() > f.bytes) file.delete()
+                val from = DownloadPlan.resumeFrom(f, file.length())
+                if (from == 0L) file.delete()
+                done += from
+                fetch(f, file, from) { n ->
+                    done += n
+                    _state.value = ModelState.Downloading((done * 100 / TOTAL_BYTES).toInt())
+                }
+                if (sha256(file) != f.sha256) {
+                    file.delete()
+                    throw IllegalStateException("checksum")
+                }
+                verifiedMarker.appendText(f.name + "\n")
+            }
+            _state.value = ModelState.Ready
+        } catch (e: Exception) {
+            _state.value = ModelState.Failed("تعذر التنزيل. تأكد من الاتصال بالإنترنت ثم اضغط إعادة المحاولة.")
+        }
+    }
+
+    private fun fetch(f: ModelFile, file: File, from: Long, progress: (Long) -> Unit) {
+        val conn = URL(f.url).openConnection() as HttpURLConnection
+        conn.connectTimeout = 20_000
+        conn.readTimeout = 30_000
+        if (from > 0) conn.setRequestProperty("Range", "bytes=$from-")
+        val code = conn.responseCode
+        val append = from > 0 && code == HttpURLConnection.HTTP_PARTIAL
+        if (code !in 200..299) throw IllegalStateException("http $code")
+        RandomAccessFile(file, "rw").use { out ->
+            if (append) out.seek(from) else out.setLength(0)
+            conn.inputStream.use { input ->
+                val buf = ByteArray(64 * 1024)
+                while (true) {
+                    val n = input.read(buf)
+                    if (n < 0) break
+                    out.write(buf, 0, n)
+                    progress(n.toLong())
+                }
+            }
+        }
+    }
+
+    private fun sha256(file: File): String {
+        val md = MessageDigest.getInstance("SHA-256")
+        file.inputStream().use { input ->
+            val buf = ByteArray(1 shl 16)
+            while (true) {
+                val n = input.read(buf)
+                if (n < 0) break
+                md.update(buf, 0, n)
+            }
+        }
+        return md.digest().joinToString("") { "%02x".format(it) }
+    }
+
+    private fun copyEspeak() {
+        val done = File(espeakDir, ".copied")
+        if (done.exists()) return
+        copyAssetDir("espeak-ng-data", espeakDir)
+        done.createNewFile()
+    }
+
+    private fun copyAssetDir(asset: String, dest: File) {
+        val children = context.assets.list(asset).orEmpty()
+        if (children.isEmpty()) {
+            dest.parentFile?.mkdirs()
+            context.assets.open(asset).use { i -> FileOutputStream(dest).use { i.copyTo(it) } }
+        } else {
+            dest.mkdirs()
+            children.forEach { copyAssetDir("$asset/$it", File(dest, it)) }
+        }
+    }
+}

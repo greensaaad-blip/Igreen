@@ -1,3 +1,6 @@
+import java.net.URI
+import java.security.MessageDigest
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -16,6 +19,7 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "0.1.0"
+        ndk { abiFilters += listOf("arm64-v8a") }
     }
 
     buildTypes {
@@ -29,6 +33,54 @@ android {
     }
     buildFeatures { compose = true }
     testOptions { unitTests.isIncludeAndroidResources = true }
+}
+
+// sherpa-onnx (Apache 2.0): offline speech. Downloaded at build time, never committed.
+val sherpaVersion = "2.0.3"
+val sherpaAar = layout.projectDirectory.file("libs/sherpa-onnx-$sherpaVersion.aar").asFile
+val sherpaSha = "4c766e2e74c9d33d595338c21fe3b305c73ba45d47e96a235675c33142a2ec50"
+val espeakUrl = "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/espeak-ng-data.tar.bz2"
+val espeakSha = "4135ccf82e1f40613491c0874d4945ae9e9c7840933d8e25a6f9e003d9ebf533"
+
+fun fetchVerified(url: String, dest: File, sha: String) {
+    fun hash(f: File) = MessageDigest.getInstance("SHA-256").digest(f.readBytes()).joinToString("") { "%02x".format(it) }
+    if (dest.exists() && hash(dest) == sha) return
+    dest.parentFile.mkdirs()
+    URI(url).toURL().openStream().use { input -> dest.outputStream().use { input.copyTo(it) } }
+    check(hash(dest) == sha) { "Checksum mismatch for $url" }
+}
+
+val fetchSherpa by tasks.registering {
+    outputs.file(sherpaAar)
+    doLast { fetchVerified("https://github.com/k2-fsa/sherpa-onnx/releases/download/v$sherpaVersion/sherpa-onnx-$sherpaVersion.aar", sherpaAar, sherpaSha) }
+}
+tasks.named("preBuild") { dependsOn(fetchSherpa) }
+
+abstract class EspeakAssets : DefaultTask() {
+    @get:OutputDirectory abstract val outDir: DirectoryProperty
+    @get:Internal abstract val archive: RegularFileProperty
+    @get:Inject abstract val fs: FileSystemOperations
+    @get:Inject abstract val archives: ArchiveOperations
+
+    @TaskAction fun unpack() {
+        fs.sync {
+            from(archives.tarTree(archives.bzip2(archive.get().asFile)))
+            into(outDir)
+        }
+    }
+}
+
+val espeakArchive = layout.buildDirectory.file("downloads/espeak-ng-data.tar.bz2")
+val fetchEspeak by tasks.registering {
+    outputs.file(espeakArchive)
+    doLast { fetchVerified(espeakUrl, espeakArchive.get().asFile, espeakSha) }
+}
+val unpackEspeak by tasks.registering(EspeakAssets::class) {
+    dependsOn(fetchEspeak)
+    archive.set(espeakArchive)
+}
+androidComponents {
+    onVariants { v -> v.sources.assets?.addGeneratedSourceDirectory(unpackEspeak, EspeakAssets::outDir) }
 }
 
 kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }
@@ -46,6 +98,7 @@ dependencies {
     implementation(libs.lifecycle.runtime.compose)
     implementation(libs.coroutines.android)
     implementation(libs.serialization.json)
+    implementation(files(sherpaAar))
     implementation(libs.room.runtime)
     implementation(libs.room.ktx)
     ksp(libs.room.compiler)
