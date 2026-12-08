@@ -49,9 +49,9 @@ android {
 }
 
 // sherpa-onnx (Apache 2.0): offline speech. Downloaded at build time, never committed.
-val sherpaVersion = "2.0.3"
+val sherpaVersion = "1.13.8"
 val sherpaAar = layout.projectDirectory.file("libs/sherpa-onnx-$sherpaVersion.aar").asFile
-val sherpaSha = "4c766e2e74c9d33d595338c21fe3b305c73ba45d47e96a235675c33142a2ec50"
+val sherpaSha = "633c24321e06b1fe79feafa03ea16cbc0f8a286641e2da3559bac91bdb13bd96"
 val espeakUrl = "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/espeak-ng-data.tar.bz2"
 val espeakSha = "4135ccf82e1f40613491c0874d4945ae9e9c7840933d8e25a6f9e003d9ebf533"
 

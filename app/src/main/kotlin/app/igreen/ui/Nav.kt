@@ -2,6 +2,7 @@ package app.igreen.ui
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
@@ -60,9 +61,9 @@ fun AppRoot() {
     val placed by produceState<Boolean?>(null) { c.progress.placement().map { it != null }.collect { value = it } }
 
     when {
-        models != ModelState.Ready && !skipped -> SetupScreen(onSkip = { c.prefs.setSkippedSetup(true) })
+        models != ModelState.Ready && !skipped -> Box(Modifier.safeDrawingPadding()) { SetupScreen(onSkip = { c.prefs.setSkippedSetup(true) }) }
         placed == null -> Box(Modifier.fillMaxSize(), Alignment.Center) { CircularProgressIndicator() }
-        placed == false -> PlacementScreen(onDone = {})
+        placed == false -> Box(Modifier.safeDrawingPadding()) { PlacementScreen(onDone = {}) }
         else -> MainNav()
     }
 }

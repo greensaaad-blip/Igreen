@@ -26,4 +26,8 @@ class DownloadPlanTest {
         assertEquals(50L, DownloadPlan.resumeFrom(b, 50L))
         assertEquals(0L, DownloadPlan.resumeFrom(b, 250L))
     }
+
+    @Test fun files_from_an_older_model_are_stale() =
+        assertEquals(listOf("old-encoder.onnx"),
+            DownloadPlan.stale(listOf(a, b), listOf("a.onnx", "old-encoder.onnx", "verified.txt", "b.onnx")))
 }

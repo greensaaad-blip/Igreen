@@ -57,11 +57,14 @@ fun TurnPractice(
     var heard by remember(turnKey) { mutableStateOf("") }
     var result by remember(turnKey) { mutableStateOf<MatchResult?>(null) }
     var failed by remember(turnKey) { mutableIntStateOf(0) }
+    var problem by remember(turnKey) { mutableStateOf<String?>(null) }
 
     fun play() = scope.launch {
         if (!ready) return@launch
         busy = true
+        problem = null
         runCatching { c.speaker.say(turn.supplier, speed) }
+            .onFailure { problem = "تعذر تشغيل الصوت: " + (it.message ?: it.javaClass.simpleName) }
         busy = false
     }
 
@@ -76,9 +79,11 @@ fun TurnPractice(
 
     fun listen() = scope.launch {
         listening = true
-        val text = runCatching { c.listener.listenOnce() }.getOrDefault("")
+        problem = null
+        val heardText = runCatching { c.listener.listenOnce() }
         listening = false
-        judge(text)
+        heardText.onSuccess { judge(it) }
+            .onFailure { problem = "تعذر الاستماع: " + (it.message ?: it.javaClass.simpleName) }
     }
 
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
@@ -111,6 +116,7 @@ fun TurnPractice(
             if (canSpeak) Text("اكتب بدلاً من الكلام:", fontSize = 14.sp)
             TypeAnswer { judge(it) }
         }
+        problem?.let { Text(it, fontSize = 14.sp, color = MaterialTheme.colorScheme.error) }
         result?.let { r -> VerdictView(heard, r, turn.accepted.first(), r.missingGroups.map { turn.keywords[it].first() }) }
     }
 }

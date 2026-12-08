@@ -27,16 +27,18 @@ sealed interface ModelState {
 
 class ModelStore(private val context: Context) {
     companion object {
-        private const val ASR = "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-en-20M-2023-02-17/resolve/main"
+        private const val ASR = "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-en-2023-06-26/resolve/main"
         private const val TTS = "https://huggingface.co/csukuangfj/vits-piper-en_US-lessac-medium/resolve/main"
+        private const val ASR_P = "epoch-99-avg-1-chunk-16-left-128"
 
-        val ASR_ENCODER = ModelFile("asr-encoder.int8.onnx", "$ASR/encoder-epoch-99-avg-1.int8.onnx",
-            "3810755ce7c3ab26b42a8bcf39d191308fa27fb0f53358823ba46141d03b7eb3", 42_845_182)
-        val ASR_DECODER = ModelFile("asr-decoder.onnx", "$ASR/decoder-epoch-99-avg-1.onnx",
-            "45a7f940ecfb53d89fa270ad11b88b961e53a317203eb24b1c8e95ed208b0f30", 2_092_272)
-        val ASR_JOINER = ModelFile("asr-joiner.int8.onnx", "$ASR/joiner-epoch-99-avg-1.int8.onnx",
-            "e085d73b593cf9b0707f370dbd656d58327d3fe36d80d849202ef81df02cb01e", 259_572)
-        val ASR_TOKENS = ModelFile("asr-tokens.txt", "$ASR/tokens.txt",
+        // The 20M model dropped the first words of every sentence; this one keeps them.
+        val ASR_ENCODER = ModelFile("asr2-encoder.int8.onnx", "$ASR/encoder-$ASR_P.int8.onnx",
+            "563fde436d16cf7607cf408cd6b30909819d03162652ef389c2450ced3f45ac1", 71_083_163)
+        val ASR_DECODER = ModelFile("asr2-decoder.onnx", "$ASR/decoder-$ASR_P.onnx",
+            "7bf787f90b194b307e5a4ad6a34fadb4e748304c35f78a8d66358a05b13ee6ef", 2_092_621)
+        val ASR_JOINER = ModelFile("asr2-joiner.int8.onnx", "$ASR/joiner-$ASR_P.int8.onnx",
+            "d944208d660d67c8d72cd2acaeac971fa5ceb8c80e76c1968148846fedd6e297", 259_335)
+        val ASR_TOKENS = ModelFile("asr2-tokens.txt", "$ASR/tokens.txt",
             "49e3c2646595fd907228b3c6787069658f67b17377c60aeb8619c4551b2316fb", 5_048)
         val TTS_MODEL = ModelFile("tts-en_US-lessac-medium.onnx", "$TTS/en_US-lessac-medium.onnx",
             "ea793a648ce0370665f99fbf891eae3b3a973565c72b08534bb5b2c04e8f2332", 63_201_425)
@@ -78,6 +80,7 @@ class ModelStore(private val context: Context) {
         _state.value = ModelState.Downloading(0)
         try {
             copyEspeak()
+            DownloadPlan.stale(ALL, dir.list().orEmpty().toList()).forEach { File(dir, it).delete() }
             val todo = pending()
             var done = TOTAL_BYTES - todo.sumOf { it.bytes }
             for (f in todo) {

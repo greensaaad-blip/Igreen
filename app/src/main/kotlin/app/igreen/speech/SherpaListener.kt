@@ -27,7 +27,6 @@ class SherpaListener(private val store: ModelStore) : Listener {
                     ),
                     tokens = store.path(ModelStore.ASR_TOKENS),
                     numThreads = 2,
-                    modelType = "zipformer",
                 ),
                 enableEndpoint = true,
             ),
@@ -38,17 +37,21 @@ class SherpaListener(private val store: ModelStore) : Listener {
     override suspend fun listenOnce(maxSeconds: Int): String = withContext(Dispatchers.Default) {
         val stream = recognizer.createStream()
         val minBuf = AudioRecord.getMinBufferSize(rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
-        val record = AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, rate,
-            AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, maxOf(minBuf, rate / 5))
+        val record = openRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, minBuf)
+            ?: openRecord(MediaRecorder.AudioSource.MIC, minBuf)
+            ?: run { stream.release(); throw IllegalStateException("الميكروفون غير متاح الآن، قد يكون تطبيق آخر يستخدمه.") }
         val chunk = ShortArray(rate / 10)
         var text = ""
         try {
             record.startRecording()
+            if (record.recordingState != AudioRecord.RECORDSTATE_RECORDING)
+                throw IllegalStateException("تعذر بدء التسجيل من الميكروفون.")
             val limit = maxSeconds * 10
             var i = 0
             while (isActive && i < limit) {
                 val n = record.read(chunk, 0, chunk.size)
-                if (n <= 0) break
+                if (n < 0) throw IllegalStateException("تعذرت قراءة الصوت من الميكروفون (رمز $n).")
+                if (n == 0) continue
                 stream.acceptWaveform(FloatArray(n) { chunk[it] / 32768f }, rate)
                 while (recognizer.isReady(stream)) recognizer.decode(stream)
                 text = recognizer.getResult(stream).text
@@ -56,10 +59,20 @@ class SherpaListener(private val store: ModelStore) : Listener {
                 i++
             }
         } finally {
-            record.stop()
+            runCatching { record.stop() }
             record.release()
             stream.release()
         }
         text.trim().lowercase()
+    }
+
+    @SuppressLint("MissingPermission")
+    private fun openRecord(source: Int, minBuf: Int): AudioRecord? {
+        val r = runCatching {
+            AudioRecord(source, rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, maxOf(minBuf, rate / 2))
+        }.getOrNull() ?: return null
+        if (r.state == AudioRecord.STATE_INITIALIZED) return r
+        r.release()
+        return null
     }
 }

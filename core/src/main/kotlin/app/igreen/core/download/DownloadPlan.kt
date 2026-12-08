@@ -10,5 +10,12 @@ object DownloadPlan {
             !(size == f.bytes && f.name in verified)
         }
 
+    /** Local model files no longer in the list (left over from an older model), safe to delete. */
+    fun stale(files: List<ModelFile>, localNames: List<String>): List<String> {
+        val keep = files.map { it.name }.toSet()
+        return localNames.filter { it.endsWith(".onnx") || it.endsWith(".txt") }
+            .filter { it !in keep && it != "verified.txt" }
+    }
+
     fun resumeFrom(file: ModelFile, localSize: Long): Long = if (localSize in 1 until file.bytes) localSize else 0L
 }

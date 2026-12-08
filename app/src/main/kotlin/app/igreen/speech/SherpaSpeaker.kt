@@ -37,7 +37,7 @@ class SherpaSpeaker(private val store: ModelStore) : Speaker {
 
     private suspend fun speak(text: String, speed: Float) = withContext(Dispatchers.Default) {
         val audio = tts.generate(text, sid = 0, speed = speed)
-        if (audio.samples.isEmpty()) return@withContext
+        if (audio.samples.isEmpty()) throw IllegalStateException("محرك الصوت لم يُخرج أي صوت.")
         val track = AudioTrack.Builder()
             .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
                 .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
