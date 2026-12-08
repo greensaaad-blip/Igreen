@@ -80,7 +80,7 @@ d3 = D("d3","الاستخدام في الحقل",False,[
 ])
 d4 = D("d4","استفسار كامل عن منتج جديد",True,[
  T("Hello Saad, did you get our product list?","قل له نعم، وإنك مهتم بمبيد حشري",["Yes, I'm interested in an insecticide.","Yes, thanks. We are interested in an insecticide."],[["yes"],["insecticide"]],["Yes, I'm interested in an ...","Yes, I'm interested ...","insecticide"]),
- T("We have imidacloprid and acetamiprid.","اسأله عن تركيز الإيميداكلوبريد",["What's the concentration of imidacloprid?","What is the concentration of the imidacloprid?"],[["concentration"],["imidacloprid"]],["What's the concentration of ...?","What's the ...","concentration"]),
+ T("We have imidacloprid and acetamiprid.","اسأله عن تركيز الإيميداكلوبريد",["What's the concentration of imidacloprid?","What is the concentration of the imidacloprid?"],[["concentration"]],["What's the concentration of ...?","What's the ...","concentration"]),
  T("Thirty five SC and seventy WG.","قل له إنك تفضل WG",["I prefer the WG.","We prefer WG."],[["prefer"],["wg"]],["I prefer the ...","I prefer ...","WG"]),
  T("Good choice. What crops?","قل له: الطماطم والقطن",["Tomatoes and cotton.","Mainly tomatoes and cotton."],[["tomatoes","tomato"],["cotton"]],["... and cotton.","Tomatoes ...","cotton"]),
  T("It works very well on whitefly in tomatoes.","اسأله عن أحجام العبوات",["What pack sizes do you have?","Which pack sizes do you have?"],[["pack","packing"],["sizes","size"]],["What pack ... do you have?","What pack ...","sizes"]),

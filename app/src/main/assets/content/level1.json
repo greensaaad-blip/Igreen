@@ -378,7 +378,8 @@
        "nice to meet you"
       ],
       [
-       "saad"
+       "name",
+       "i am"
       ]
      ],
      "hints": [
@@ -671,9 +672,6 @@
      ],
      "keywords": [
       [
-       "saad"
-      ],
-      [
        "owner"
       ]
      ],
@@ -805,7 +803,9 @@
      ],
      "keywords": [
       [
-       "whatsapp"
+       "whatsapp",
+       "whats app",
+       "what is app"
       ],
       [
        "message"

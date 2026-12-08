@@ -63,7 +63,7 @@ L["phrases"] = phrases([
 d1 = D("d1","التحية والتعارف",False,[
  T("Hello! I'm David from Green Chem. Nice to meet you.","رد التحية وقل له اسمك",
    ["Nice to meet you too. My name is Saad.","Hello David, I'm Saad. Nice to meet you."],
-   [["nice to meet you"],["saad"]],["Nice to meet you too. My name is ...","Nice to meet you ...","nice"]),
+   [["nice to meet you"],["name","i am"]],["Nice to meet you too. My name is ...","Nice to meet you ...","nice"]),
  T("Where are you from?","قل له إنك من مصر",["I'm from Egypt.","We are from Egypt."],[["egypt"]],["I'm from ...","from ...","Egypt"]),
  T("What does your company do?","قل له إنكم تبيعون المبيدات والأسمدة",
    ["We sell pesticides and fertilizers.","Our company sells pesticides and fertilizers."],
@@ -94,7 +94,7 @@ d3 = D("d3","الأرقام والعملة",False,[
 d4 = D("d4","أول لقاء في معرض تجاري",True,[
  T("Good morning! Welcome to our booth.","رد تحية الصباح",["Good morning, thank you.","Good morning. Thanks."],[["good morning"]],["Good morning, thank ...","Good ...","morning"]),
  T("I'm Anna, export manager. And you are?","عرّفه بنفسك وقل إنك صاحب الشركة",
-   ["I'm Saad, the owner of the company.","My name is Saad and I'm the owner."],[["saad"],["owner"]],["I'm Saad, the ... of the company.","I'm Saad, the ...","owner"]),
+   ["I'm Saad, the owner of the company.","My name is Saad and I'm the owner."],[["owner"]],["I'm Saad, the ... of the company.","I'm Saad, the ...","owner"]),
  T("Nice to meet you, Saad. Which company?","قل لها إن شركتكم شركة مستلزمات زراعية في مصر",
    ["We are an agricultural supplies company in Egypt.","An agricultural supplies company in Egypt."],
    [["agricultural"],["egypt"]],["We are an ... supplies company in ...","We are an ...","agricultural"]),
@@ -109,7 +109,7 @@ d4 = D("d4","أول لقاء في معرض تجاري",True,[
    [["here is"],["card"],["yours","your card"]],["Sure, here is my card. Can I have ...?","Here is my card ...","yours"]),
  T("Here you are. Let's keep in touch.","قل لها إنك ستراسلها على الواتساب",
    ["Thank you. I'll message you on WhatsApp.","Thanks, I will send you a message on WhatsApp."],
-   [["whatsapp"],["message"]],["Thank you. I'll ... you on WhatsApp.","I'll message you ...","WhatsApp"]),
+   [["whatsapp","whats app","what is app"],["message"]],["Thank you. I'll ... you on WhatsApp.","I'll message you ...","WhatsApp"]),
  T("Great. Have a nice day!","ودّعها",["Thank you, you too. Have a nice day.","You too, it was nice meeting you."],[["you too"]],["Thank you, ... too.","You ...","too"]),
 ])
 L["dialogues"] = [d1, d2, d3, d4]

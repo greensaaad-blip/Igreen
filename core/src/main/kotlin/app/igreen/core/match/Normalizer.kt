@@ -33,6 +33,26 @@ object Normalizer {
 
     private fun isNumberWord(w: String) = w in units || w in tens || w == "hundred" || w == "thousand"
 
+    private enum class Kind { NONE, UNIT, TEEN, TENS, HUNDRED, THOUSAND }
+
+    private fun kindOf(w: String) = when {
+        w in units && units.getValue(w) < 10 -> Kind.UNIT
+        w in units -> Kind.TEEN
+        w in tens -> Kind.TENS
+        w == "hundred" -> Kind.HUNDRED
+        else -> Kind.THOUSAND
+    }
+
+    /** Whether word kind [k] can continue a number whose last word was [last] (value so far [current]). */
+    private fun continues(last: Kind, k: Kind, current: Int): Boolean = when (k) {
+        Kind.UNIT -> last == Kind.NONE || last == Kind.HUNDRED || last == Kind.THOUSAND ||
+            (last == Kind.TENS && current % 10 == 0)
+        Kind.TEEN, Kind.TENS -> last == Kind.NONE || last == Kind.HUNDRED || last == Kind.THOUSAND
+        Kind.HUNDRED -> last == Kind.NONE || last == Kind.UNIT || last == Kind.TEEN || last == Kind.TENS
+        Kind.THOUSAND -> last != Kind.THOUSAND
+        Kind.NONE -> false
+    }
+
     private fun joinNumbers(words: List<String>): List<String> {
         val out = mutableListOf<String>()
         var i = 0
@@ -40,20 +60,54 @@ object Normalizer {
             if (!isNumberWord(words[i])) { out += words[i]; i++; continue }
             var total = 0
             var current = 0
+            var last = Kind.NONE
             while (i < words.size) {
                 val w = words[i]
-                when {
-                    w in units -> current += units.getValue(w)
-                    w in tens -> current += tens.getValue(w)
-                    w == "hundred" -> current = (if (current == 0) 1 else current) * 100
-                    w == "thousand" -> { total += (if (current == 0) 1 else current) * 1000; current = 0 }
-                    w == "and" && i + 1 < words.size && isNumberWord(words[i + 1]) -> Unit
-                    else -> break
+                if (w == "and" && (last == Kind.HUNDRED || last == Kind.THOUSAND) &&
+                    i + 1 < words.size && isNumberWord(words[i + 1])) { i++; continue }
+                if (!isNumberWord(w)) break
+                val k = kindOf(w)
+                if (!continues(last, k, current)) break
+                when (k) {
+                    Kind.UNIT, Kind.TEEN -> current += units.getValue(w)
+                    Kind.TENS -> current += tens.getValue(w)
+                    Kind.HUNDRED -> current = (if (current == 0) 1 else current) * 100
+                    Kind.THOUSAND -> { total += (if (current == 0) 1 else current) * 1000; current = 0 }
+                    Kind.NONE -> Unit
                 }
+                last = k
                 i++
             }
-            out += (total + current).toString()
+            var number = (total + current).toString()
+            // "point" followed by spoken digits makes a decimal: "zero point four two" is 0.42
+            if (i + 1 < words.size && words[i] == "point" && isDigitWord(words[i + 1])) {
+                i++
+                val digits = StringBuilder()
+                while (i < words.size && isDigitWord(words[i])) {
+                    digits.append(if (words[i] in units) units.getValue(words[i]) else words[i])
+                    i++
+                }
+                number = "$number.$digits"
+            }
+            out += number
         }
+        return joinLetters(out)
+    }
+
+    private fun isDigitWord(w: String) = (w in units && units.getValue(w) < 10) || (w.length == 1 && w[0].isDigit())
+
+    /** "e c" spoken letter by letter becomes "ec". */
+    private fun joinLetters(words: List<String>): List<String> {
+        val out = mutableListOf<String>()
+        var run = StringBuilder()
+        fun flush() {
+            if (run.isNotEmpty()) out += run.toString()
+            run = StringBuilder()
+        }
+        for (w in words) {
+            if (w.length == 1 && w[0] in 'a'..'z') run.append(w) else { flush(); out += w }
+        }
+        flush()
         return out
     }
 }

@@ -57,4 +57,20 @@ class ShippedContentTest {
         assertEquals(12, items.size)
         items.forEach { checkTurn(it.turn, "placement/${it.id}") }
     }
+
+    private fun turn(file: String, dialogue: String, index: Int) =
+        ContentLoader.parseLevel(File(dir, file).readText()).dialogues.first { it.id == dialogue }.turns[index]
+
+    @Test fun any_name_is_accepted_when_introducing_yourself() {
+        assertEquals(Verdict.GOOD, AnswerMatcher.match("nice to meet you too my name is ahmed", turn("level1.json", "d1", 0)).verdict)
+        assertEquals(Verdict.GOOD, AnswerMatcher.match("i'm ahmed the owner of the company", turn("level1.json", "d4", 1)).verdict)
+        val b1 = ContentLoader.parsePlacement(File(dir, "placement.json").readText()).first { it.id == "b1" }.turn
+        assertEquals(Verdict.GOOD, AnswerMatcher.match("my name is ahmed", b1).verdict)
+    }
+
+    @Test fun recognizer_spellings_are_accepted() {
+        assertEquals(Verdict.GOOD, AnswerMatcher.match("thank you i'll message you on whats app", turn("level1.json", "d4", 7)).verdict)
+        assertEquals(Verdict.GOOD, AnswerMatcher.match("is it an s c", turn("level2.json", "d1", 2)).verdict)
+        assertEquals(Verdict.GOOD, AnswerMatcher.match("what's the concentration of it", turn("level2.json", "d4", 1)).verdict)
+    }
 }

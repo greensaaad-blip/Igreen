@@ -2,7 +2,7 @@ import sys; sys.path.insert(0, "tools/content")
 from common import *
 def P(id, kind, t): return {"id": id, "kind": kind, "turn": t}
 items = [
- P("b1","speak",T("Hi, I'm Mark. What's your name?","قل له اسمك",["My name is Saad.","I'm Saad."],[["saad"]],["My name is ...","My name ...","name"])),
+ P("b1","speak",T("Hi, I'm Mark. What's your name?","قل له اسمك",["My name is Saad.","I'm Saad."],[["name","i am"]],["My name is ...","My name ...","name"])),
  P("b2","listen",T("Where are you from?","أجب: من مصر",["I'm from Egypt.","From Egypt."],[["egypt"]],["I'm from ...","From ...","Egypt"])),
  P("b3","meaning",T("The price is two thousand dollars per ton.","كرر السعر بالأرقام",["Two thousand dollars per ton.","2000 dollars a ton."],[["2000"],["dollars","dollar"]],["... thousand dollars per ton.","Two thousand ...","2000"])),
  P("b4","speak",T("Could you send me your WhatsApp number?","قل له إنك سترسله الآن",["Sure, I'll send it now.","Of course, I will send it now."],[["send"],["now"]],["Sure, I'll ... it now.","I'll send ...","now"])),
