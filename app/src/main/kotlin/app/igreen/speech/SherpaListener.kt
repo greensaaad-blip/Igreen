@@ -1,6 +1,8 @@
 package app.igreen.speech
 
 import android.annotation.SuppressLint
+import android.content.Context
+import java.io.File
 import android.media.AudioFormat
 import android.media.AudioRecord
 import android.media.MediaRecorder
@@ -12,8 +14,18 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withContext
 
-class SherpaListener(private val store: ModelStore) : Listener {
+class SherpaListener(private val context: Context, private val store: ModelStore) : Listener {
     private val rate = 16_000
+
+    /**
+     * Word-piece list for hotwords, made from the model's bpe.model with sentencepiece
+     * (the model repository ships only bpe.model). Small text file bundled with the app.
+     */
+    private fun bpeVocab(): String {
+        val f = File(context.filesDir, "asr2-bpe.vocab")
+        if (!f.exists()) context.assets.open("asr/bpe.vocab").use { i -> f.outputStream().use { i.copyTo(it) } }
+        return f.absolutePath
+    }
 
     private val recognizer by lazy {
         OnlineRecognizer(
@@ -27,15 +39,21 @@ class SherpaListener(private val store: ModelStore) : Listener {
                     ),
                     tokens = store.path(ModelStore.ASR_TOKENS),
                     numThreads = 2,
+                    modelingUnit = "bpe",
+                    bpeVocab = bpeVocab(),
                 ),
                 enableEndpoint = true,
+                // beam search recognises short single words better than greedy, and enables hotwords
+                decodingMethod = "modified_beam_search",
+                maxActivePaths = 4,
+                hotwordsScore = 4.0f,
             ),
         )
     }
 
     @SuppressLint("MissingPermission") // the screen asks for RECORD_AUDIO before calling
-    override suspend fun listenOnce(maxSeconds: Int): String = withContext(Dispatchers.Default) {
-        val stream = recognizer.createStream()
+    override suspend fun listenOnce(maxSeconds: Int, hotwords: String): String = withContext(Dispatchers.Default) {
+        val stream = recognizer.createStream(hotwords)
         val minBuf = AudioRecord.getMinBufferSize(rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
         val record = openRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, minBuf)
             ?: openRecord(MediaRecorder.AudioSource.MIC, minBuf)

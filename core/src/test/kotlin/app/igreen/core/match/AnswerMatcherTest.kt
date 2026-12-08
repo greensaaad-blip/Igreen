@@ -40,4 +40,23 @@ class AnswerMatcherTest {
         assertEquals(listOf("15", "percent"), Normalizer.normalize("15%"))
         assertEquals(listOf("pre", "harvest"), Normalizer.normalize("pre-harvest"))
     }
+
+    private fun word(w: String) = Turn("", "", listOf(w), listOf(listOf(w)), emptyList())
+
+    @Test fun one_letter_off_in_a_long_word_is_good() {
+        assertEquals(Verdict.GOOD, AnswerMatcher.match("manufactorer", word("manufacturer")).verdict)
+        assertEquals(Verdict.GOOD, AnswerMatcher.match("kilou", word("kilo")).verdict)
+    }
+
+    @Test fun a_word_split_in_two_by_the_recognizer_is_good() =
+        assertEquals(Verdict.GOOD, AnswerMatcher.match("supply her", word("supplier")).verdict)
+
+    @Test fun short_words_stay_exact() =
+        assertNotEquals(Verdict.GOOD, AnswerMatcher.match("tan", word("ton")).verdict)
+
+    @Test fun numbers_stay_exact() =
+        assertNotEquals(Verdict.GOOD, AnswerMatcher.match("I need 3 tons", turn).verdict)
+
+    @Test fun a_different_word_is_not_good() =
+        assertNotEquals(Verdict.GOOD, AnswerMatcher.match("container", word("customer")).verdict)
 }

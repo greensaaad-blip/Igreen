@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import app.igreen.core.content.Turn
 import app.igreen.core.match.AnswerMatcher
+import app.igreen.core.match.Hotwords
 import app.igreen.core.match.MatchResult
 import app.igreen.core.match.Verdict
 import app.igreen.core.progress.Gate
@@ -100,7 +101,7 @@ fun TurnPractice(
     fun listen() = scope.launch {
         listening = true
         problem = null
-        val heardText = runCatching { c.listener.listenOnce() }
+        val heardText = runCatching { c.listener.listenOnce(hotwords = Hotwords.of(turn)) }
         listening = false
         heardText.onSuccess { judge(it) }
             .onFailure { problem = "تعذر الاستماع: " + (it.message ?: it.javaClass.simpleName) }

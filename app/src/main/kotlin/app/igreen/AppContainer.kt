@@ -16,6 +16,6 @@ class AppContainer(context: Context) {
     val progress = ProgressRepository(IgreenDb.get(context))
     val models = ModelStore(context)
     val speaker: Speaker = SherpaSpeaker(models)
-    val listener: Listener = SherpaListener(models)
+    val listener: Listener = SherpaListener(context, models)
     val prefs = Prefs(context)
 }
