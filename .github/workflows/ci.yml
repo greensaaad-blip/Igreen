@@ -31,6 +31,8 @@ jobs:
           gradle-version: 8.14.3
       - name: Build debug APK
         run: gradle :app:assembleDebug --no-daemon
+      - name: App unit tests
+        run: gradle :app:testDebugUnitTest --no-daemon
       - name: Check that no Google services slipped in
         run: |
           gradle :app:dependencies --configuration releaseRuntimeClasspath --no-daemon > deps.txt
