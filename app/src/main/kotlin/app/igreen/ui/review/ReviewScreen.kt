@@ -47,6 +47,7 @@ fun ReviewScreen() {
     }
     var queue by remember { mutableStateOf<List<Card>?>(null) }
     var reveal by remember { mutableStateOf(false) }
+    var playing by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { queue = c.progress.dueCards(today).filter { it.itemId in texts } }
 
     Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -61,7 +62,9 @@ fun ReviewScreen() {
         Text("باقي ${q.size}", color = MaterialTheme.colorScheme.onSurfaceVariant)
         Panel {
             En(en, 24)
-            PlayButton(enabled = ready, busy = false) { scope.launch { runCatching { c.speaker.say(en, speed) } } }
+            PlayButton(enabled = ready, busy = playing) {
+                scope.launch { playing = true; runCatching { c.speaker.say(en, speed) }; playing = false }
+            }
             if (reveal) Text(ar, fontSize = 20.sp)
             else FilledTonalButton(onClick = { reveal = true }) { Text("أظهر المعنى") }
         }

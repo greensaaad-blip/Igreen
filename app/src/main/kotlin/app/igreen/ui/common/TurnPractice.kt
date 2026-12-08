@@ -92,7 +92,7 @@ fun TurnPractice(
     Panel {
         if (showSupplierText) En(turn.supplier, 20)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            PlayButton(enabled = ready, busy = busy) { play() }
+            PlayButton(enabled = ready && !listening, busy = busy) { play() }
         }
         Text(turn.cueAr, fontSize = 18.sp, color = MaterialTheme.colorScheme.primary)
         if (hints.isNotEmpty()) {
@@ -103,7 +103,7 @@ fun TurnPractice(
         }
         val canSpeak = ready && !micDenied
         if (canSpeak) {
-            MicButton("تكلم", listening) { if (micAllowed) listen() else permission.launch(Manifest.permission.RECORD_AUDIO) }
+            MicButton("تكلم", listening, enabled = !busy) { if (micAllowed) listen() else permission.launch(Manifest.permission.RECORD_AUDIO) }
         }
         if (!canSpeak || Gate.offerTyping(failed)) {
             if (micDenied) Text("يمكنك السماح بالميكروفون من الإعدادات.", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)

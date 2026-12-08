@@ -9,6 +9,8 @@ import com.k2fsa.sherpa.onnx.OfflineTtsModelConfig
 import com.k2fsa.sherpa.onnx.OfflineTtsVitsModelConfig
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 class SherpaSpeaker(private val store: ModelStore) : Speaker {
@@ -28,7 +30,12 @@ class SherpaSpeaker(private val store: ModelStore) : Speaker {
         )
     }
 
-    override suspend fun say(text: String, speed: Float) = withContext(Dispatchers.Default) {
+    /** One voice at a time: the native engine is shared and overlapping audio is confusing. */
+    private val lock = Mutex()
+
+    override suspend fun say(text: String, speed: Float) = lock.withLock { speak(text, speed) }
+
+    private suspend fun speak(text: String, speed: Float) = withContext(Dispatchers.Default) {
         val audio = tts.generate(text, sid = 0, speed = speed)
         if (audio.samples.isEmpty()) return@withContext
         val track = AudioTrack.Builder()

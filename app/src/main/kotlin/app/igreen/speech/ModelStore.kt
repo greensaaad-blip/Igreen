@@ -3,9 +3,13 @@ package app.igreen.speech
 import android.content.Context
 import app.igreen.core.download.DownloadPlan
 import app.igreen.core.download.ModelFile
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
@@ -57,7 +61,21 @@ class ModelStore(private val context: Context) {
     private fun pending(): List<ModelFile> =
         DownloadPlan.next(ALL, ALL.associate { it.name to File(dir, it.name).length() }, verified())
 
-    suspend fun ensure() = withContext(Dispatchers.IO) {
+    private val running = Mutex()
+
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    /**
+     * Starts the download in the app's own scope, so leaving or rotating the screen does not cancel it.
+     * Only one download runs at a time; a call while one is running does nothing.
+     */
+    fun start() {
+        if (!running.tryLock()) return
+        scope.launch { try { download() } finally { running.unlock() } }
+    }
+
+    private suspend fun download() = withContext(Dispatchers.IO) {
+        _state.value = ModelState.Downloading(0)
         try {
             copyEspeak()
             val todo = pending()
@@ -79,6 +97,9 @@ class ModelStore(private val context: Context) {
                 verifiedMarker.appendText(f.name + "\n")
             }
             _state.value = ModelState.Ready
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            _state.value = ModelState.Missing
+            throw e
         } catch (e: Exception) {
             _state.value = ModelState.Failed("تعذر التنزيل. تأكد من الاتصال بالإنترنت ثم اضغط إعادة المحاولة.")
         }

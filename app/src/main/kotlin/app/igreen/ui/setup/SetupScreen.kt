@@ -14,7 +14,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -22,14 +21,12 @@ import androidx.compose.ui.unit.sp
 import app.igreen.speech.ModelState
 import app.igreen.speech.ModelStore
 import app.igreen.ui.common.container
-import kotlinx.coroutines.launch
 
 @Composable
 fun SetupScreen(onSkip: () -> Unit) {
     val c = container()
-    val scope = rememberCoroutineScope()
     val state by c.models.state.collectAsState()
-    LaunchedEffect(Unit) { if (state is ModelState.Missing) c.models.ensure() }
+    LaunchedEffect(Unit) { if (state !is ModelState.Ready) c.models.start() }
     val mb = ModelStore.TOTAL_BYTES / 1_000_000
 
     Column(
@@ -48,7 +45,7 @@ fun SetupScreen(onSkip: () -> Unit) {
             }
             is ModelState.Failed -> {
                 Text(s.messageAr, color = MaterialTheme.colorScheme.error)
-                Button(onClick = { scope.launch { c.models.ensure() } }) { Text("إعادة المحاولة") }
+                Button(onClick = { c.models.start() }) { Text("إعادة المحاولة") }
             }
             ModelState.Missing -> LinearProgressIndicator(Modifier.fillMaxWidth())
             ModelState.Ready -> Text("تم التجهيز.")

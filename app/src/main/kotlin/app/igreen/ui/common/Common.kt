@@ -74,8 +74,8 @@ fun PlayButton(enabled: Boolean, busy: Boolean, onClick: () -> Unit) {
 }
 
 @Composable
-fun MicButton(label: String, listening: Boolean, onClick: () -> Unit) {
-    Button(onClick = onClick, enabled = !listening) {
+fun MicButton(label: String, listening: Boolean, enabled: Boolean = true, onClick: () -> Unit) {
+    Button(onClick = onClick, enabled = enabled && !listening) {
         if (listening) CircularProgressIndicator(Modifier.padding(end = 6.dp).width(18.dp), strokeWidth = 2.dp)
         else Icon(Icons.Outlined.Mic, null)
         Spacer(Modifier.width(6.dp))
