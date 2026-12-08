@@ -25,6 +25,14 @@ class ProgressRepositoryTest {
         assertEquals(0, repo.recordAttempt("basics/d1/0", Verdict.GOOD))
     }
 
+    @Test fun failed_attempts_can_be_read_back() = runTest {
+        val repo = ProgressRepository(db)
+        repo.recordAttempt("k", Verdict.WRONG)
+        repo.recordAttempt("k", Verdict.WRONG)
+        assertEquals(2, ProgressRepository(db).failedAttempts("k"))
+        assertEquals(0, repo.failedAttempts("other"))
+    }
+
     @Test fun due_cards_only_up_to_today() = runTest {
         val repo = ProgressRepository(db)
         repo.upsertCard(Card("a", dueEpochDay = 10))

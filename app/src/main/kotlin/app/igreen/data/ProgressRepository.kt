@@ -27,6 +27,8 @@ class ProgressRepository(private val dao: ProgressDao) {
         return now
     }
 
+    suspend fun failedAttempts(turnKey: String): Int = dao.failed(turnKey) ?: 0
+
     suspend fun resetAttempts(turnKey: String) = dao.clearAttempt(turnKey)
 
     suspend fun passLongDialogue(level: Int) {

@@ -101,7 +101,7 @@ private val Bad = Color(0xFFB42318)
 
 /** Shows what was heard and the verdict in plain words. */
 @Composable
-fun VerdictView(heard: String, result: MatchResult, expectedHint: String?) {
+fun VerdictView(heard: String, result: MatchResult, expectedHint: String?, missingWords: List<String> = emptyList()) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         if (heard.isNotBlank()) {
             Text("ما فهمته منك:", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
@@ -114,7 +114,11 @@ fun VerdictView(heard: String, result: MatchResult, expectedHint: String?) {
             Verdict.EMPTY -> "لم أسمعك جيداً، حاول مرة أخرى." to Bad
         }
         Text(msg, color = color, fontSize = 16.sp)
-        if (expectedHint != null && result.verdict == Verdict.WRONG) {
+        if (result.verdict == Verdict.CLOSE && missingWords.isNotEmpty()) {
+            Text("ينقصك أن تقول:", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
+            En(missingWords.joinToString("  ·  "), 16)
+        }
+        if (expectedHint != null && (result.verdict == Verdict.WRONG || result.verdict == Verdict.CLOSE)) {
             Text("يمكنك أن تقول:", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
             En(expectedHint, 16)
         }

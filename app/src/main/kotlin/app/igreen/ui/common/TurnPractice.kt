@@ -87,6 +87,7 @@ fun TurnPractice(
         if (ok) listen()
     }
 
+    LaunchedEffect(turnKey) { failed = c.progress.failedAttempts(turnKey) }
     LaunchedEffect(turnKey, ready) { if (autoPlay && ready) play() }
 
     Panel {
@@ -110,6 +111,6 @@ fun TurnPractice(
             if (canSpeak) Text("اكتب بدلاً من الكلام:", fontSize = 14.sp)
             TypeAnswer { judge(it) }
         }
-        result?.let { VerdictView(heard, it, turn.accepted.first()) }
+        result?.let { r -> VerdictView(heard, r, turn.accepted.first(), r.missingGroups.map { turn.keywords[it].first() }) }
     }
 }

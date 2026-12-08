@@ -35,16 +35,17 @@ fun DialogueScreen(number: Int, dialogueId: String, onBack: () -> Unit) {
     val level = remember(number) { c.content.level(number) }
     val dialogue = remember(dialogueId) { level.dialogues.first { it.id == dialogueId } }
     val who = learner()
-    var index by rememberSaveable { mutableIntStateOf(0) }
+    val saveKey = "${level.id}/$dialogueId"
+    var index by rememberSaveable { mutableIntStateOf(c.prefs.dialogueIndex(saveKey)) }
     var good by remember(index) { mutableStateOf(false) }
-    var allGood by rememberSaveable { mutableStateOf(true) }
+    var allGood by rememberSaveable { mutableStateOf(c.prefs.dialogueAllGood(saveKey)) }
 
     Column(Modifier.fillMaxSize().padding(16.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(dialogue.titleAr, fontSize = 22.sp)
         if (index >= dialogue.turns.size) {
             Text(if (allGood) "أحسنت! أكملت المحادثة." else "أكملت المحادثة. أعدها لتتقنها أكثر.", fontSize = 20.sp)
-            if (dialogue.long && allGood) Text("تم فتح المستوى التالي.", color = MaterialTheme.colorScheme.primary)
-            Button(onClick = onBack) { Text("رجوع") }
+            if (dialogue.long && allGood) Text("اجتزت هذا المستوى.", color = MaterialTheme.colorScheme.primary)
+            Button(onClick = { c.prefs.saveDialogue(saveKey, 0, true); onBack() }) { Text("رجوع") }
             return@Column
         }
         Text("المورد يقول (${index + 1} من ${dialogue.turns.size}):", color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -59,6 +60,7 @@ fun DialogueScreen(number: Int, dialogueId: String, onBack: () -> Unit) {
         fun next(passed: Boolean) {
             if (!passed) allGood = false
             index++
+            c.prefs.saveDialogue(saveKey, index, allGood)
             if (index >= dialogue.turns.size) scope.launch {
                 if (allGood) {
                     c.progress.markItemDone(level.id, dialogue.id)

@@ -12,6 +12,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
@@ -28,6 +29,7 @@ import app.igreen.ui.common.En
 import app.igreen.ui.common.TurnPractice
 import app.igreen.ui.common.container
 import app.igreen.ui.common.learner
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 
@@ -43,7 +45,14 @@ fun RepeatScreen(number: Int, kind: String, onBack: () -> Unit) {
         if (kind == "terms") level.terms.map { RepeatItem(it.id, it.en, it.ar, it.example) }
         else level.phrases.map { RepeatItem(it.id, it.en, it.ar, null) }
     }
-    var index by rememberSaveable { mutableIntStateOf(0) }
+    var index by rememberSaveable { mutableIntStateOf(-1) }
+    LaunchedEffect(number, kind) {
+        if (index < 0) {
+            val done = c.progress.doneItems(level.id).first()
+            index = items.indexOfFirst { it.id !in done }.let { if (it < 0) 0 else it }
+        }
+    }
+    if (index < 0) return
     val speed = learner().speed
 
     if (index >= items.size) {

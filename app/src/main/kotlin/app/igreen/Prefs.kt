@@ -15,4 +15,11 @@ class Prefs(context: Context) {
     private val _skippedSetup = MutableStateFlow(sp.getBoolean("skippedSetup", false))
     val skippedSetup: StateFlow<Boolean> = _skippedSetup
     fun setSkippedSetup(v: Boolean) { sp.edit().putBoolean("skippedSetup", v).apply(); _skippedSetup.value = v }
+
+    /** Where a dialogue was left, so a killed app resumes at the same turn. */
+    fun dialogueIndex(key: String): Int = sp.getInt("dlg:$key", 0)
+    fun dialogueAllGood(key: String): Boolean = sp.getBoolean("dlgok:$key", true)
+    fun saveDialogue(key: String, index: Int, allGood: Boolean) {
+        sp.edit().putInt("dlg:$key", index).putBoolean("dlgok:$key", allGood).apply()
+    }
 }

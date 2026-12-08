@@ -14,7 +14,8 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -25,6 +26,7 @@ import androidx.compose.ui.unit.sp
 import app.igreen.core.match.Verdict
 import app.igreen.core.placement.Placement
 import app.igreen.core.placement.Tier
+import app.igreen.speech.ModelState
 import app.igreen.ui.common.TurnPractice
 import app.igreen.ui.common.container
 import kotlinx.coroutines.launch
@@ -34,10 +36,12 @@ fun PlacementScreen(onDone: () -> Unit) {
     val c = container()
     val scope = rememberCoroutineScope()
     val items = remember { c.content.placementItems() }
-    var started by remember { mutableStateOf(false) }
-    var index by remember { mutableIntStateOf(0) }
-    val results = remember { mutableStateListOf<Verdict>() }
-    var current by remember { mutableStateOf<Verdict?>(null) }
+    var started by rememberSaveable { mutableStateOf(false) }
+    var index by rememberSaveable { mutableIntStateOf(0) }
+    var saved by rememberSaveable { mutableStateOf(listOf<String>()) }
+    val results = saved.map { Verdict.valueOf(it) }
+    var current by remember(index) { mutableStateOf<Verdict?>(null) }
+    val ready = c.models.state.collectAsState().value == ModelState.Ready
 
     Column(Modifier.fillMaxSize().padding(20.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Text("اختبار تحديد المستوى", fontSize = 24.sp)
@@ -55,14 +59,14 @@ fun PlacementScreen(onDone: () -> Unit) {
             turn = item.turn,
             hints = emptyList(),
             speed = Tier.STANDARD.speed,
-            showSupplierText = item.kind != "listen",
+            showSupplierText = item.kind != "listen" || !ready,
         ) { v -> current = v }
 
         fun next(v: Verdict) {
-            results += v
+            saved = saved + v.name
             current = null
             if (index + 1 < items.size) index++ else scope.launch {
-                c.progress.savePlacement(Placement.evaluate(results))
+                c.progress.savePlacement(Placement.evaluate(saved.map { Verdict.valueOf(it) }))
                 onDone()
             }
         }
